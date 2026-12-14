@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一級建築士">
-<meta name="theme-color" content="#1E4D6B">
+<meta name="theme-color" content="#F2F2F2">
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <title>一級建築士 過去問</title>
@@ -20,23 +20,25 @@
   --accent2: #163A52;
   --header-1: #3A7A9A;
   --header-2: #1E4D6B;
-  --bg: #F2F2F7;
+  --bg: #F2F2F2;
   --card: #FFFFFF;
-  --text: #1C1C1E;
-  --sub: #6E6E73;
+  --text: #1A1A1A;
+  --sub: #6B6B6B;
+  --fill: rgba(0,0,0,0.045);
+  --fill2: rgba(0,0,0,0.08);
   --border: rgba(0,0,0,0.10);
   --tabbar-bg: #FFFFFF;
   --tabbar-border: rgba(0,0,0,0.08);
-  --tab-pill-bg: rgba(30,77,107,0.12);
+  --tab-pill-bg: rgba(0,0,0,0.06);
   --soft: rgba(30,77,107,0.10);
-  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 6px 20px rgba(0,0,0,0.05);
+  --shadow: 0 1px 2px rgba(0,0,0,0.05);
   --danger: #E5372C;
   --danger-soft: #FFF0EF;
   --warn: #A3660A;
   --warn-soft: #FFF3D6;
   --ok: #1DA851;
   --ok-soft: #E9F8EE;
-  --undet-fill: #C7C7CC;
+  --undet-fill: #C8C8C8;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
@@ -48,22 +50,24 @@ html[data-theme="dark"] {
   --header-1: #7DB3D1;
   --header-2: #3A7A9A;
   --bg: #000000;
-  --card: #1C1E22;
-  --text: #F2F2F7;
-  --sub: #98989F;
+  --card: #1C1C1C;
+  --text: #F2F2F2;
+  --sub: #9A9A9A;
+  --fill: rgba(255,255,255,0.07);
+  --fill2: rgba(255,255,255,0.11);
   --border: rgba(255,255,255,0.10);
-  --tabbar-bg: #1C1E22;
+  --tabbar-bg: #1C1C1C;
   --tabbar-border: rgba(255,255,255,0.10);
-  --tab-pill-bg: rgba(125,179,209,0.18);
+  --tab-pill-bg: rgba(255,255,255,0.10);
   --soft: rgba(125,179,209,0.16);
-  --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  --shadow: 0 1px 2px rgba(0,0,0,0.4);
   --danger: #FF453A;
   --danger-soft: rgba(255,69,58,0.14);
   --warn: #E7B169;
   --warn-soft: #3A2E14;
   --ok: #30D158;
   --ok-soft: rgba(48,209,88,0.14);
-  --undet-fill: #48484A;
+  --undet-fill: #4A4A4A;
   color-scheme: dark;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -307,9 +311,79 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
 .zoom-box img { display: block; width: 100%; max-width: none; height: auto; }
 .zoom-box.x2 img { width: 200%; }
 
+/* ===== v2026.12.14b: 背景を無彩色のグレーに／罫線を減らす／余白を広げる／角丸を3段階に統一 ===== */
+:root { --r-l: 16px; --r-m: 12px; --r-s: 8px; --pad: 18px; }
+@media (min-width: 700px) { :root { --r-l: 20px; --r-m: 14px; --r-s: 10px; --pad: 24px; } }
+#main { padding: 18px 16px; }
+.appbar { padding: calc(14px + var(--safe-t)) 16px 12px; border-bottom: 0; }
+.appbar p { margin-top: 3px; }
+.appbar .icon-btn, .icon-btn { border: 0; box-shadow: var(--shadow); }
+.section-h { margin: 28px 0 12px; }
+.section-h:first-child { margin-top: 0; }
+.card { border: 0; border-radius: var(--r-l); margin-bottom: 14px; }
+.card.padded { padding: var(--pad); }
+.row { padding: 16px var(--pad); gap: 12px; border-top: 0; }
+.row-meta { margin-top: 4px; }
+.chips { gap: 8px; margin-top: 8px; }
+.chip { border-radius: var(--r-s); padding: 3px 9px; }
+.chip.gray { background: var(--fill); }
+.empty { padding: 32px var(--pad); }
+.btn, .primary, .secondary, .danger-btn, .ghost { min-height: 48px; border-radius: var(--r-m); border: 0; }
+.btn, .secondary { background: var(--fill); }
+.btn-row { gap: 10px; margin-top: 14px; }
+nav.tabbar { border: 0; border-radius: 999px; padding: 8px; }
+.tab-btn { border-radius: 999px; }
+.sheet { border-radius: var(--r-l) var(--r-l) 0 0; padding: 20px 20px calc(20px + var(--safe-b)); }
+.sheet-head { margin-bottom: 10px; }
+.sheet h4 { margin: 24px 0 8px; }
+.notice { border-radius: var(--r-m); padding: 12px 14px; margin: 0 0 14px; background: var(--fill); }
+.kpis { gap: 10px; }
+.kpis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kpi { background: var(--fill); border-radius: var(--r-m); padding: 14px 8px; }
+.bar { border-radius: 999px; margin: 16px 0 8px; }
+.bar > i { border-radius: 999px; }
+.tgls { gap: 8px; }
+.tgl { border: 0; background: var(--fill); min-height: 40px; padding: 0 14px; }
+.tgl.on { background: var(--accent); }
+.tgl.mini { min-height: 36px; }
+.tgls + .note { margin-top: 12px; }
+.seg { background: var(--fill); border-radius: var(--r-m); }
+.seg button { min-height: 42px; border-radius: calc(var(--r-m) - 3px); }
+.seg button.on { box-shadow: var(--shadow); }
+.field-label { margin: 22px 0 8px; }
+.input { border: 0; background: var(--fill); border-radius: var(--r-m); min-height: 48px; padding: 0 14px; }
+.status-line { border-top: 0; padding: 10px 0; }
+.q-top { margin-bottom: 14px; }
+.q-stem { line-height: 1.8; margin-top: 10px; }
+.fig { margin-top: 16px; }
+.fig button { border-radius: var(--r-m); }
+.choice { border: 0; background: var(--fill); border-radius: var(--r-m); padding: 14px; gap: 12px; margin-top: 10px; }
+.choice .cn, details.cx .cn { background: var(--card); }
+.choice.sel { background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); }
+details.cx { border: 0; background: var(--fill); border-radius: var(--r-m); margin-top: 10px; }
+details.cx > summary { padding: 14px; gap: 12px; }
+.cx-body { padding: 0 16px 16px 52px; line-height: 1.7; }
+details.cx.is-ans { background: var(--ok-soft); }
+details.cx.is-miss { background: var(--danger-soft); }
+.ex-item { margin-top: 12px; }
+.result-banner { border-radius: var(--r-m); padding: 14px 16px; margin-top: 14px; }
+.exam-bar { margin: -18px -16px 14px; padding: calc(10px + var(--safe-t)) 16px 10px; border-bottom: 0; }
+.exam-bar .eb-end { border-radius: var(--r-m); }
+.qgrid { gap: 6px; }
+.qgrid button { border: 0; background: var(--fill); border-radius: var(--r-s); min-height: 36px; }
+.qgrid button.cur { box-shadow: inset 0 0 0 2px var(--accent); border: 0; }
+.set-row { padding: 18px var(--pad); border-top: 0; }
+.set-row .d { margin-top: 4px; line-height: 1.6; }
+.years { gap: 6px; }
+.years div { background: var(--fill); border-radius: var(--r-s); padding: 6px 2px; }
+.cal-nav button { background: var(--fill); }
+.cal-day { border-radius: var(--r-s); }
+.legend { margin-top: 12px; }
+.zoom-box { border-radius: var(--r-m); }
+.side-hint { display: none; }
+
 /* ===== 大画面（iPad・Mac）。iPhone（〜430px）の見た目は変えない v2026.12.14a ===== */
 .side-only { display: none; }
-.kbd-hint { display: none; }
 .cols, .col { min-width: 0; }
 .cols > .col > .section-h:first-child { margin-top: 18px; }
 .cols:first-child > .col:first-child > .section-h:first-child { margin-top: 0; }
@@ -320,26 +394,25 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   body, #main { overflow-x: clip; } /* 本番の時間バーを画面上に固定できるようにする（スクロール枠を作らない） */
   button, input, select, textarea { font-size: 16px; }
   #app { max-width: 780px; padding-bottom: calc(116px + var(--safe-b)); }
-  .appbar { padding: calc(16px + var(--safe-t)) 24px 14px; }
+  .appbar { padding: calc(18px + var(--safe-t)) 28px 14px; }
   .appbar h1 { font-size: 22px; }
   .appbar p { font-size: 13px; margin-top: 3px; }
   .appbar .icon-btn, .icon-btn { width: 48px; height: 48px; }
   .appbar .icon-btn svg { width: 22px; height: 22px; }
-  #main { padding: 22px 24px; }
-  .section-h { margin: 24px 0 12px; }
+  #main { padding: 26px 28px; }
+  .section-h { margin: 32px 0 14px; }
   .section-h h2 { font-size: 14px; }
   .section-h .sub { font-size: 13px; }
-  .card { border-radius: 20px; margin-bottom: 16px; }
-  .card.padded { padding: 22px; }
-  .row { padding: 16px 20px; gap: 12px; }
+  .card { margin-bottom: 18px; }
+  .row { padding: 18px var(--pad); gap: 12px; }
   .row-title { font-size: 16.5px; }
   .row-meta { font-size: 14px; }
   .chip { font-size: 12.5px; padding: 3px 10px; }
   .empty { font-size: 15px; padding: 32px 18px; }
-  .btn, .primary, .secondary, .danger-btn, .ghost { min-height: 54px; font-size: 16.5px; border-radius: 16px; }
+  .btn, .primary, .secondary, .danger-btn, .ghost { min-height: 54px; font-size: 16.5px; }
   .btn-row { gap: 12px; margin-top: 14px; }
-  nav.tabbar { max-width: 580px; padding: 8px; border-radius: 30px; }
-  .tab-btn { min-height: 60px; border-radius: 22px; }
+  nav.tabbar { max-width: 580px; padding: 8px; }
+  .tab-btn { min-height: 60px; }
   .tab-btn svg { width: 24px; height: 24px; }
   .tab-btn span { font-size: 12.5px; }
   .notice { font-size: 14px; padding: 12px 16px; }
@@ -362,24 +435,24 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   .q-meta { font-size: 13.5px; }
   .q-stem { font-size: 18.5px; line-height: 1.85; margin-top: 12px; }
   .fig .cap { font-size: 12.5px; }
-  .choice { padding: 16px 18px; gap: 14px; min-height: 62px; border-radius: 16px; margin-top: 10px; }
+  .choice { padding: 16px 18px; gap: 14px; min-height: 62px; margin-top: 12px; }
   .choice .cn, details.cx .cn { width: 32px; height: 32px; font-size: 15px; }
   .choice .ct, details.cx .ct { font-size: 17px; line-height: 1.7; }
-  details.cx { border-radius: 16px; margin-top: 10px; }
+  details.cx { margin-top: 12px; }
   details.cx > summary { padding: 16px 18px; gap: 14px; min-height: 62px; }
-  .cx-body { padding: 0 18px 18px 64px; font-size: 15.5px; line-height: 1.75; }
+  .cx-body { padding: 0 20px 20px 64px; font-size: 15.5px; line-height: 1.8; }
   .ex-item { margin-top: 12px; }
   .ex-item .k { font-size: 12.5px; }
   .result-banner { font-size: 18px; padding: 16px 18px; }
   .result-banner .rb-sub { font-size: 14px; }
   .ex-card h3 { font-size: 16px; }
-  .exam-bar { padding: calc(10px + var(--safe-t)) 24px 10px; margin: -22px -24px 16px; }
+  .exam-bar { padding: calc(12px + var(--safe-t)) 28px 12px; margin: -26px -28px 18px; }
   .exam-bar .timer { font-size: 24px; }
   .exam-bar .eb-mid { font-size: 13px; }
   .exam-bar .eb-end { min-height: 44px; font-size: 14.5px; }
   .qgrid { gap: 6px; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
-  .qgrid button { min-height: 46px; font-size: 14.5px; border-radius: 10px; }
-  .set-row { padding: 16px 20px; }
+  .qgrid button { min-height: 46px; font-size: 14.5px; }
+  .set-row { padding: 20px var(--pad); }
   .set-row .t { font-size: 16px; }
   .set-row .d { font-size: 14px; }
   .subj-h .n { font-size: 17px; }
@@ -396,7 +469,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   .legend { font-size: 13px; }
   #toast { bottom: calc(112px + var(--safe-b)); font-size: 14.5px; padding: 10px 18px; }
   #overlay { align-items: center; padding: 24px; }
-  .sheet { max-width: 640px; border-radius: 24px; padding: 24px; max-height: min(86dvh, 86vh); }
+  .sheet { max-width: 640px; border-radius: var(--r-l); padding: 28px; max-height: min(86dvh, 86vh); }
   .sheet h3 { font-size: 20px; }
   .sheet h4 { font-size: 14px; }
   .sheet .icon-btn svg { width: 18px; height: 18px; }
@@ -406,22 +479,21 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
 @media (min-width: 900px) {
   :root { --side-w: 88px; }
   #app { max-width: none; margin: 0; padding-left: calc(var(--side-w) + var(--safe-l)); padding-bottom: 48px; }
-  .appbar { padding: calc(20px + var(--safe-t)) max(32px, calc((100% - 1180px) / 2 + 32px)) 16px; }
+  .appbar { padding: calc(22px + var(--safe-t)) max(40px, calc((100% - 1180px) / 2 + 40px)) 18px; }
   .appbar h1 { font-size: 26px; }
   .appbar p { font-size: 14px; }
-  #main { max-width: 1180px; margin: 0 auto; padding: 28px 32px 56px; }
+  #main { max-width: 1180px; margin: 0 auto; padding: 36px 40px 64px; }
   .tab-page { max-width: 780px; margin-left: auto; margin-right: auto; }
-  .card.padded { padding: 24px; }
-  .exam-bar { margin: -28px -32px 18px; padding-left: 32px; padding-right: 32px; }
+  .exam-bar { margin: -36px -40px 20px; padding-left: 40px; padding-right: 40px; }
   nav.tabbar {
     left: 0; right: auto; top: 0; bottom: 0; width: var(--side-w); max-width: none; margin: 0;
     flex-direction: column; justify-content: flex-start; gap: 6px;
     padding: calc(24px + var(--safe-t)) 8px 16px calc(8px + var(--safe-l));
-    border-radius: 0; border: 0; border-right: 1px solid var(--tabbar-border);
+    border-radius: 0; border: 0;
     box-shadow: none; overflow-y: auto;
   }
   html[data-theme="dark"] nav.tabbar { box-shadow: none; }
-  .tab-btn { flex: none; min-height: 68px; border-radius: 16px; }
+  .tab-btn { flex: none; min-height: 68px; border-radius: var(--r-m); }
   .tab-btn.side-only { display: flex; }
   .tab-btn span { font-size: 12px; }
   #toast { left: calc(50% + var(--side-w) / 2); bottom: 32px; }
@@ -429,34 +501,34 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
 
   /* 解く・本番の問題画面: 左に問題文と図、右に選択肢と解説（1100px〜） */
   @media (hover: hover) and (pointer: fine) {
-    .kbd-hint { display: block; font-size: 13px; color: var(--sub); margin: -6px 0 14px; }
-    .choice:hover { border-color: var(--accent); }
-    details.cx > summary:hover { background: var(--soft); }
-    .tgl:hover, .seg button:hover, .qgrid button:hover, .cal-day:hover, .icon-btn:hover { background: var(--soft); }
+    .choice:hover { background: var(--fill2); }
+    .choice.sel:hover { background: var(--soft); }
+    details.cx > summary:hover { background: var(--fill); }
+    .tgl:hover, .seg button:hover, .qgrid button:hover, .cal-day:hover, .icon-btn:hover { background: var(--fill2); }
     .tgl.on:hover { background: var(--accent); }
     .seg button.on:hover { background: var(--card); }
-    button.row:hover { background: var(--soft); }
-    .tab-btn:hover { background: var(--soft); }
+    button.row:hover { background: var(--fill); }
+    .tab-btn:hover { background: var(--fill); }
     .primary:hover { filter: brightness(1.06); }
   }
 
   @media (min-width: 1100px) {
     #page-home, #page-stats, #page-exam:has(.cols), .tab-page:has(.qlay) { max-width: none; }
-    .qlay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 24px; align-items: start; }
+    .qlay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; align-items: start; }
     .qlay > .qcard { display: contents; }
-    .qlay .qa, .qlay .qb { background: var(--card); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); padding: 26px; margin-bottom: 16px; min-width: 0; }
+    .qlay .qa, .qlay .qb { background: var(--card); border-radius: var(--r-l); box-shadow: var(--shadow); padding: 30px; margin-bottom: 18px; min-width: 0; }
     .qlay .qb > .choice:first-child, .qlay .qb > .notice:first-child { margin-top: 0; }
     .qlay .qa { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; overflow-x: hidden; }
     .qlay .qb { grid-column: 2; grid-row: 1; }
     .qlay > .ex-card, .qlay > .qnext, .qlay > .card:not(.qcard) { grid-column: 2; }
-    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
     .cols.home { grid-template-rows: auto 1fr; }
     .cols.home > .ha { grid-column: 1; grid-row: 1; }
     .cols.home > .hb { grid-column: 2; grid-row: 1 / span 2; }
     .cols.home > .hc { grid-column: 1; grid-row: 2; }
     .cols > .col > .section-h:first-child, .cols:first-child > .col:first-child > .section-h:first-child { margin-top: 0; }
     .cols:not(:first-child) { margin-top: 24px; }
-    .subj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+    .subj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
   }
 }
 
@@ -468,6 +540,10 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   .tab-btn { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 54px; padding: 0 16px; }
   .tab-btn svg { width: 22px; height: 22px; }
   .tab-btn span { font-size: 15px; }
+  @media (hover: hover) and (pointer: fine) {
+    .side-hint { display: block; margin-top: auto; padding: 16px; font-size: 12.5px; line-height: 1.9; color: var(--sub); }
+    .side-hint b { display: block; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+  }
 }
 </style>
 </head>
@@ -512,6 +588,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
       <span>本番</span>
     </button>
+    <div class="side-hint" aria-hidden="true"><b>キー操作</b>1〜5　選択肢<br>Enter　次へ・解説<br>← →　前後（本番）<br>Esc　シートを閉じる</div>
   </nav>
 </div>
 <div id="overlay" aria-hidden="true">
@@ -549,7 +626,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   // 定数
   // ===================================================================
   var TZ = "Asia/Tokyo";
-  var APP_VERSION = "v2026.12.14a";
+  var APP_VERSION = "v2026.12.14b";
   var K_PROG = "ichikyu_progress_v1";
   var K_DAILY = "ichikyu_daily_v1";
   var K_SET = "ichikyu_settings_v1";
@@ -562,8 +639,8 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   // 本番モードの練習セット（1科目だけ。時間は公式の合算時間を問題数で按分した目安）
   // 本番モードのセット。parts の科目がすべて収録されていれば選べる（データから判定）。
   // prorated: true は公式の合算時間を問題数で按分した目安、false は公式の試験時間そのもの。
-  var OFFICIAL_12 = "公式は学科Ⅰ・Ⅱを合わせて2時間で40問。公式は合算時間。按分は目安。";
-  var OFFICIAL_45 = "公式は学科Ⅳ・Ⅴを合わせて2時間45分で55問。公式は合算時間。按分は目安。";
+  var OFFICIAL_12 = "公式は学科Ⅰ・Ⅱを合わせて2時間で40問。";
+  var OFFICIAL_45 = "公式は学科Ⅳ・Ⅴを合わせて2時間45分で55問。";
   var EXAM_SETS = {
     gakka12: { name: "学科Ⅰ・Ⅱ（計画＋環境・設備）", short: "学科Ⅰ・Ⅱ", parts: [{ subject: "計画", count: 20 }, { subject: "環境設備", count: 20 }], min: 120, prorated: false,
       official: "公式は学科Ⅰ・Ⅱを合わせて2時間（9:40–11:40）で40問。", fallback: "計画20問・按分60分の練習だけ出す。" },
@@ -946,12 +1023,11 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     badges += ch.statementOk ? '<span class="chip gray">記述 ○</span>' : '<span class="chip gray">記述 ×</span>';
     if (ch.confidence === "要確認") badges += '<span class="chip warn">要確認</span>';
     var body = "";
-    body += '<div class="ex-item"><div class="k">記述の正誤</div><div class="v">' + stmtMark(ch.statementOk) + "</div></div>";
     body += exItem(ch.statementOk ? "解説" : "どこが誤りか（解説）", ch.why);
     body += exItem("正しい内容", ch.correction);
     body += exItem("根拠", ch.source);
     if (!ch.why && !ch.correction && !ch.source) body += '<div class="ex-item"><div class="v small">この肢の個別解説は未収録。下の「問題全体の解説」を参照。</div></div>';
-    body += '<div class="ex-item"><div class="k">確度</div><div class="v">' + (ch.confidence === "要確認" ? '<span class="chip warn">要確認</span>' : esc(ch.confidence || "—")) + "</div></div>";
+    if (ch.confidence !== "要確認") body += '<div class="ex-item"><div class="k">確度</div><div class="v">' + esc(ch.confidence || "—") + "</div></div>";
     return '<details class="' + cls + '" data-dk="' + esc(key) + '"' + (openDetails[key] ? " open" : "") + '><summary><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + '<span class="chips">' + badges + "</span></span>" + SVG.chev + '</summary><div class="cx-body">' + body + "</div></details>";
   }
   function multiAnswerNote(q) {
@@ -960,13 +1036,11 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   }
   function renderWholeExplanation(q) {
     var h = '<div class="card padded ex-card"><h3>問題全体の解説</h3>';
-    h += '<div class="ex-item"><div class="k">公式正答</div><div class="v">' + esc(q.answerNote || ("正答 " + q.answers.join("・"))) + "</div></div>";
-    if (q.answers.length > 1) h += '<div class="ex-item"><div class="v"><b>公式は肢' + q.answers.join("と肢") + "の両方が正答</b></div></div>";
     h += exItem("問題の趣旨", q.intent);
     h += exItem("どこが誤りか", q.wrongPoint);
     h += exItem("正しい内容", q.correctContent);
     h += exItem("根拠", q.source);
-    h += '<div class="ex-item"><div class="k">確度</div><div class="v">' + (q.confidence === "要確認" ? '<span class="chip warn">要確認</span> 解説の根拠が弱い。公式資料で確かめること。' : esc(q.confidence || "—")) + "</div></div>";
+    h += '<div class="ex-item"><div class="k">確度</div><div class="v">' + (q.confidence === "要確認" ? '解説の根拠が弱い。公式資料で確かめること。' : esc(q.confidence || "—")) + "</div></div>";
     h += exItem("備考", q.note);
     h += "</div>";
     return h;
@@ -990,13 +1064,9 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
       '<button type="button" class="' + (c.unsure ? "on" : "") + '" data-act="unsure" data-where="' + where + '" data-v="1">自信なし</button></div>' +
       '<p class="note">自信なしは正解でも復習に入る。</p>';
   }
-  function kbdHint(kind) {
-    return '<div class="kbd-hint">' + (kind === "exam" ? "キーボード: 1〜5 で選択肢 / ← → で前後の問題" : "キーボード: 1〜5 で選択肢 / Enter で次へ・解説 / Esc で閉じる") + "</div>";
-  }
   function renderQuestion(where, s) {
     var c = s.cur, q = QMAP[c.qid];
     var h = '<div class="q-top"><span>' + (s.idx + 1) + " / " + s.queue.length + "問" + (s.n ? "　正解 " + s.c + " / " + s.n : "") + '</span><button type="button" class="lnk" data-act="end-session" data-where="' + where + '">' + (where === "review" ? "復習一覧へ" : "条件を変える") + "</button></div>";
-    h += kbdHint("solve");
     h += '<div class="qlay"><div class="card padded qcard"><div class="qa">' + renderQHead(q) + '</div><div class="qb">';
     if (!q.choicesComplete) {
       h += '<div class="notice warn" style="margin-top:12px">' + INCOMPLETE_MSG + "。</div>";
@@ -1020,8 +1090,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
       }
     } else {
       // 解答後
-      h += '<div class="result-banner ' + (c.correct ? "ok" : "ng") + '">' + (c.correct ? SVG.ok : SVG.ng) + '<div><div>' + (c.correct ? "正解" : "不正解") + '</div><div class="rb-sub">' +
-        (q.choicesComplete ? (c.choice != null ? "あなたの解答 肢" + c.choice + "　" : "") : "自己判定　") + esc(q.answerNote || ("正答 " + q.answers.join("・"))) + "</div></div></div>";
+      h += '<div class="result-banner ' + (c.correct ? "ok" : "ng") + '">' + (c.correct ? SVG.ok : SVG.ng) + '<div><div>' + (c.correct ? "正解" : "不正解") + '</div>' + (q.choicesComplete ? "" : '<div class="rb-sub">自己判定</div>') + "</div></div>";
       h += multiAnswerNote(q);
       h += '<p class="note" style="margin-top:10px">各肢をタップすると、記述の正誤・どこが誤りか・正しい内容・根拠が開く。</p>';
       q.choices.forEach(function (ch) { h += renderChoiceDetail(q, ch, c.choice); });
@@ -1061,12 +1130,11 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
       h += '<div class="btn-row"><button type="button" class="primary" data-act="open-settings">試験日を更新する</button></div>';
     } else {
       var done = qi.quota > 0 && qi.rec.answered >= qi.quota;
-      h += '<div class="kpis"><div class="kpi"><div class="v">' + qi.quota + '<small>問</small></div><div class="l">目標</div></div>' +
-        '<div class="kpi"><div class="v">' + qi.rec.answered + '<small>問</small></div><div class="l">達成（正解 ' + qi.rec.correct + "）</div></div>" +
-        '<div class="kpi"><div class="v">' + qi.days + '<small>日</small></div><div class="l">試験まで</div></div></div>';
+      h += '<div class="kpis two"><div class="kpi"><div class="v">' + qi.quota + '<small>問</small></div><div class="l">目標</div></div>' +
+        '<div class="kpi"><div class="v">' + qi.rec.answered + '<small>問</small></div><div class="l">達成（正解 ' + qi.rec.correct + "）</div></div></div>";
       h += '<div class="bar' + (done ? " ok" : "") + '"><i style="width:' + Math.min(100, qi.quota ? pct(qi.rec.answered, qi.quota) : 100) + '%"></i></div>';
       h += '<p class="note">' + (done ? '<b style="color:var(--ok)">今日のノルマ達成。</b>' : (qi.quota ? "あと " + Math.max(0, qi.quota - qi.rec.answered) + "問。" : "全問正解済み。")) + esc(qi.basis) + "（切り上げ）</p>";
-      h += '<p class="note">試験日 ' + esc(examDateLabel()) + "。本番モードの解答もノルマに入る。</p>";
+      h += '<p class="note">本番モードの解答もノルマに入る。</p>';
     }
     h += "</div>";
     return h;
@@ -1075,6 +1143,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     var h = '<div class="card">';
     EXAM_SET_ORDER.forEach(function (k) {
       var s = EXAM_SETS[k], ok = examAvailable(k);
+      if (!withStart && ok) return;
       h += '<div class="set-row' + (ok ? "" : " off") + '" data-set-row="' + k + '"><div class="t"><span>' + esc(s.name) + '</span><span class="chip ' + (ok ? "ok" : "gray") + '">' + (ok ? "できる" : "選べない") + "</span></div>" +
         '<div class="d">' + setCount(s) + "問・" + examTimeText(s) + "。" + (ok ? examPickText(s) + "<br>" + esc(s.official) : esc(examUnavailReason(k))) + "</div>" +
         (withStart && ok ? '<div class="btn-row"><button type="button" class="primary" data-act="go-exam" data-v="' + k + '">' + SVG.timer + esc(s.short) + (s.prorated ? "の本番練習へ" : "の本番へ") + "</button></div>" : "") + "</div>";
@@ -1095,7 +1164,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     h += '<div class="section-h"><h2>解く</h2></div><div class="card padded">';
     h += '<button type="button" class="primary" data-act="continue">' + SVG.play + "続きから解く</button>";
     h += '<p class="note">' + esc(filterSummary(lf)) + "（未解答優先）</p>";
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="tab" data-tab="solve">条件を選ぶ</button><button type="button" class="secondary" data-act="tab" data-tab="review">復習 ' + rv + "問</button></div></div>";
+    h += '<div class="btn-row"><button type="button" class="secondary" data-act="tab" data-tab="review">復習 ' + rv + "問</button></div></div>";
 
     h += '</div><div class="col hb"><div class="section-h"><h2>本番モード</h2></div>';
     h += examSetsHtml(true);
@@ -1105,7 +1174,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
       var list = subjQs(s), meta = DATA.subjects[s] || {};
       var full = list.filter(function (q) { return q.choicesComplete; }).length;
       var d;
-      if (!list.length) d = '<span class="chip gray">未収録</span> 誤り選択肢＋解説のデータが無い。問題は出さない。';
+      if (!list.length) d = '<span class="chip gray">未収録</span>';
       else if (full === list.length) d = list.length + "問（" + yearsOf([s])[0] + "–" + yearsOf([s]).slice(-1)[0] + "年）すべて4肢あり。";
       else d = list.length + "問のうち4肢ありは" + full + "問。残り" + (list.length - full) + "問は選択肢の一部だけ収録（自分で判定して解く）。";
       h += '<div class="row"><div class="grow"><div class="row-title">' + esc(meta.fullLabel || s) + '</div><div class="row-meta">' + d + "</div></div></div>";
@@ -1152,10 +1221,8 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     var list = Q.filter(function (q) { return matchFilter(q, f); });
     var un = list.filter(function (q) { return !(progress[q.id] && progress[q.id].attempts); }).length;
     h += '<div class="btn-row" style="margin-top:16px"><button type="button" class="primary" data-act="start-solve"' + (list.length ? "" : " disabled") + ">" + SVG.play + "この条件で解く（" + list.length + "問）</button></div>";
-    h += '<p class="note">該当 ' + list.length + "問・未解答 " + un + "問。年度・番号順" + (f.random ? "をランダムに" : "") + (f.unansweredFirst ? "、未解答→前回不正解→その他の順" : "") + "。</p>";
+    h += '<p class="note">未解答 ' + un + "問。年度・番号順" + (f.random ? "をランダムに" : "") + (f.unansweredFirst ? "、未解答→前回不正解→その他の順" : "") + "。</p>";
     h += "</div>";
-    var unrec = SUBJ_ORDER.filter(function (sj) { return !subjQs(sj).length; }).map(function (x) { return SUBJ_DISP[x]; });
-    if (unrec.length) h += '<p class="note">' + esc(unrec.join("・")) + "は未収録（データが無いので問題は出さない）。</p>";
     el.innerHTML = h;
   }
 
@@ -1223,7 +1290,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     var h = '<div class="notice warn">' + esc(cutoffLabel()) + "</div>";
     h += '<p class="note" style="margin:-4px 0 12px">目安点 ＝ 収録問題のうち「いま正解している問題数」の割合 × 本番の出題数。同じ問題を何度正解しても1問1点。足切りまでの距離はこの目安点で出す。</p>';
     var totEst = 0, totOff = 0, totChk = 0, totChkOpen = 0, missing = [];
-    h += '<div class="section-h"><h2>科目別</h2></div><div class="subj-grid">';
+    h += '<div class="section-h"><h2>科目別</h2><span class="sub">年度欄は「いま正解」数</span></div><div class="subj-grid">';
     SUBJ_ORDER.forEach(function (s) {
       var st = subjStats(s);
       var label = st.meta.fullLabel || s;
@@ -1248,7 +1315,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
         var b = st.byYear[y];
         h += "<div>" + y + "<b>" + b.c + "/" + b.n + "</b></div>";
       });
-      h += '</div><p class="note">年度ごとの「いま正解」数</p></div>';
+      h += '</div></div>';
     });
     h += "</div>";
     // 総合
@@ -1467,7 +1534,6 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
       h += '<button type="button" class="tgl' + (examSetup.set === k ? " on" : "") + '" data-act="ex-set" data-v="' + k + '">' + esc(EXAM_SETS[k].name) + "</button>";
     });
     h += "</div>";
-    h += '<div class="subj-h" style="margin-top:12px"><span class="n">' + esc(S.name) + '</span><span class="s">' + setCount(S) + "問・" + S.min + "分</span></div>";
     h += '<p class="note">' + (S.prorated ? S.min + "分は按分した目安。" : S.min + "分は公式の合算時間（按分ではない）。") + esc(S.official) + "</p>";
     h += '<div class="field-label">年度の選び方</div><div class="seg"><button type="button" class="' + (examSetup.mode === "year" ? "on" : "") + '" data-act="ex-mode" data-v="year">1年分そのまま</button><button type="button" class="' + (examSetup.mode === "mix" ? "on" : "") + '" data-act="ex-mode" data-v="mix">複数年からランダム</button></div>';
     var ys = examYears(examSetup.set);
@@ -1484,13 +1550,13 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
         ? "科目ごとにランダムに選び（" + S.parts.map(function (pt) { return SUBJ_DISP[pt.subject] + pt.count + "問"; }).join("・") + "）、科目・年度・問題番号順に並べる。"
         : "ランダムに" + setCount(S) + "問選び、年度・問題番号順に並べる。") + "</p>";
     }
-    h += '<div class="btn-row"><button type="button" class="primary" data-act="ex-start">' + SVG.timer + "開始する（" + S.min + "分）</button></div>";
+    h += '<div class="btn-row"><button type="button" class="primary" data-act="ex-start">' + SVG.timer + "開始する（" + setCount(S) + "問・" + S.min + "分）</button></div>";
     var basics = S.parts.map(function (pt) { return BASIC_CUTOFF[pt.subject]; });
     var sameBasic = basics.every(function (b) { return b === basics[0]; });
     h += '<p class="note">' + (S.parts.length > 1
       ? "結果は" + S.parts.map(function (pt) { return SUBJ_DISP[pt.subject]; }).join("と") + "それぞれの点数と、基本水準（" + (sameBasic ? "各" + basics[0] + "点" : S.parts.map(function (pt) { return SUBJ_DISP[pt.subject] + BASIC_CUTOFF[pt.subject] + "点"; }).join("・")) + "）に届いたか。合計" + setCount(S) + "点も出す。"
       : "結果は" + esc(SUBJ_DISP[S.parts[0].subject]) + "の点数と、基本水準（" + BASIC_CUTOFF[S.parts[0].subject] + "点）に届いたか。") + "記録は通常の進捗と今日のノルマにも足す。</p></div>";
-    h += '</div><div class="col"><div class="section-h"><h2>本試験セット</h2></div>';
+    h += '</div><div class="col"><div class="section-h"><h2>まだ選べないセット</h2></div>';
     h += examSetsHtml(false);
     h += '<p class="note">出題数・時間は建築技術教育普及センターの公式（令和8年まで同じ型）。令和9年の日程・基準は未発表。</p></div></div>';
     el.innerHTML = h;
@@ -1500,9 +1566,8 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     var q = QMAP[es.qids[es.idx]];
     var rem = es.endsAt - Date.now();
     var nAns = Object.keys(es.answers).length;
-    var h = '<div class="exam-bar"><span class="timer' + (rem < 300000 ? " low" : "") + '" id="examRemain">' + mmss(rem) + '</span><div class="eb-mid">' + esc(es.label) + "<br>解答 " + nAns + " / " + es.qids.length + "・" + (examSetOf(sessionSetKey(es)).prorated ? "按分" + (es.durationMin || examSetOf(sessionSetKey(es)).min) + "分（目安）" : "公式" + (es.durationMin || examSetOf(sessionSetKey(es)).min) + "分") + '</div><button type="button" class="danger-btn eb-end" data-act="ex-finish-ask">終了</button></div>';
+    var h = '<div class="exam-bar"><span class="timer' + (rem < 300000 ? " low" : "") + '" id="examRemain">' + mmss(rem) + '</span><div class="eb-mid">解答 ' + nAns + " / " + es.qids.length + "・" + (examSetOf(sessionSetKey(es)).prorated ? "按分" + (es.durationMin || examSetOf(sessionSetKey(es)).min) + "分（目安）" : "公式" + (es.durationMin || examSetOf(sessionSetKey(es)).min) + "分") + '</div><button type="button" class="danger-btn eb-end" data-act="ex-finish-ask">終了</button></div>';
     h += '<div class="q-top"><span>' + (es.idx + 1) + " / " + es.qids.length + "問</span></div>";
-    h += kbdHint("exam");
     h += '<div class="qlay"><div class="card padded qcard"><div class="qa">' + renderQHead(q) + '</div><div class="qb">';
     var a = es.answers[q.id];
     q.choices.forEach(function (ch) {
@@ -1526,7 +1591,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     h += '<p class="note" style="text-align:center">' + (parts.length > 1 ? "合計（" + parts.map(function (pt) { return esc(SUBJ_DISP[pt.subject]); }).join("＋") + "）" : esc(SUBJ_DISP[parts[0].subject]) + "の点数") + "</p>";
     parts.forEach(function (pt) {
       var basic = BASIC_CUTOFF[pt.subject], cur = cutoffOf(pt.subject), ok = pt.score >= basic;
-      h += '<div class="result-banner ' + (ok ? "ok" : "ng") + '" data-subj="' + esc(pt.subject) + '">' + (ok ? SVG.ok : SVG.ng) + "<div><div>" + (parts.length > 1 ? esc(SUBJ_DISP[pt.subject]) + " " + pt.score + " / " + pt.total + "点：" : "") + "基本水準（" + basic + "点）" + (ok ? "に到達" : "に未達（あと " + (basic - pt.score) + "点）") + '</div><div class="rb-sub">令和9年の公式基準は未発表。基本水準は各科目過半。</div></div></div>';
+      h += '<div class="result-banner ' + (ok ? "ok" : "ng") + '" data-subj="' + esc(pt.subject) + '">' + (ok ? SVG.ok : SVG.ng) + "<div><div>" + (parts.length > 1 ? esc(SUBJ_DISP[pt.subject]) + " " + pt.score + " / " + pt.total + "点：" : "") + "基本水準（" + basic + "点）" + (ok ? "に到達" : "に未達（あと " + (basic - pt.score) + "点）") + '</div></div></div>';
       if (cur !== basic) h += '<p class="note">' + esc(SUBJ_DISP[pt.subject]) + "の手入力の基準 " + cur + "点: " + (pt.score >= cur ? "到達" : "あと " + (cur - pt.score) + "点") + "</p>";
     });
     h += '<div class="status-line" style="margin-top:8px"><span>解答した問題</span><span>' + r.answered + " / " + r.total + "問</span></div>";
@@ -1554,7 +1619,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     q.choices.forEach(function (ch) { if (ch.n === it.a || isCorrectChoice(q, ch.n)) openDetails[q.id + ":" + ch.n] = true; });
     var h = sheetHead((i + 1) + ". " + qLabel(q));
     h += renderQHead(q);
-    h += '<div class="result-banner ' + (it.ok ? "ok" : "ng") + '">' + (it.ok ? SVG.ok : SVG.ng) + "<div><div>" + (it.ok ? "正解" : (it.a == null ? "未解答" : "不正解")) + '</div><div class="rb-sub">' + (it.a != null ? "あなたの解答 肢" + it.a + "　" : "") + esc(q.answerNote) + "</div></div></div>";
+    h += '<div class="result-banner ' + (it.ok ? "ok" : "ng") + '">' + (it.ok ? SVG.ok : SVG.ng) + "<div><div>" + (it.ok ? "正解" : (it.a == null ? "未解答" : "不正解")) + '</div></div></div>';
     h += multiAnswerNote(q);
     q.choices.forEach(function (ch) { h += renderChoiceDetail(q, ch, it.a); });
     h += renderWholeExplanation(q);
@@ -1620,7 +1685,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
     var dark = settings.theme === "dark";
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#000000" : "#1E4D6B");
+    if (meta) meta.setAttribute("content", dark ? "#000000" : "#F2F2F2");
   }
 
   // ===================================================================
@@ -1628,7 +1693,7 @@ html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
   // ===================================================================
   function updateHeader() {
     var sub = "";
-    if (examSession) sub = "本番モード 残り " + mmss(examSession.endsAt - Date.now());
+    if (examSession) sub = tab === "exam" ? examSession.label : "本番モード 残り " + mmss(examSession.endsAt - Date.now());
     else {
       var d = daysBetween(today(), settings.examDate);
       sub = d >= 0 ? "試験日 " + settings.examDate + (settings.examDateProvisional ? "（仮）" : "") + " まで " + d + "日" : "試験日を過ぎた。設定で試験日を更新してください";
