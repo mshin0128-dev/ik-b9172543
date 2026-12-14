@@ -1,5 +1,5 @@
 /* same-folder offline cache only */
-var CACHE_NAME = "ichikyu-cache-v5"; /* v1〜v4 は activate で削除される */
+var CACHE_NAME = "ichikyu-cache-v6"; /* v1〜v5 は activate で削除される */
 var SCOPE_URL = new URL("./", self.location.href);
 var CORE_ASSETS = [
   "./index.html",

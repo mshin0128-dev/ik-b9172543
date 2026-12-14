@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light">
+<html lang="ja" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
@@ -7,543 +7,356 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一級建築士">
-<meta name="theme-color" content="#F2F2F2">
+<meta name="theme-color" content="#121018">
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <title>一級建築士 過去問</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem("ichikyu_settings_v1") || "{}");
+    var t = ("uiV" in s) ? s.theme : (s.theme === "dark" ? "dark" : "auto");
+    var dark = t === "dark" || (t !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  } catch (e) {}
+})();
+</script>
 <style>
-:root, [data-theme="light"] {
-  --accent: #1E4D6B;
-  --accent2: #163A52;
-  --header-1: #3A7A9A;
-  --header-2: #1E4D6B;
-  --bg: #F2F2F2;
-  --card: #FFFFFF;
-  --text: #1A1A1A;
-  --sub: #6B6B6B;
-  --fill: rgba(0,0,0,0.045);
-  --fill2: rgba(0,0,0,0.08);
-  --border: rgba(0,0,0,0.10);
-  --tabbar-bg: #FFFFFF;
-  --tabbar-border: rgba(0,0,0,0.08);
-  --tab-pill-bg: rgba(0,0,0,0.06);
-  --soft: rgba(30,77,107,0.10);
-  --shadow: 0 1px 2px rgba(0,0,0,0.05);
-  --danger: #E5372C;
-  --danger-soft: #FFF0EF;
-  --warn: #A3660A;
-  --warn-soft: #FFF3D6;
-  --ok: #1DA851;
-  --ok-soft: #E9F8EE;
-  --undet-fill: #C8C8C8;
-  --safe-t: env(safe-area-inset-top, 0px);
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  --safe-l: env(safe-area-inset-left, 0px);
-  --safe-r: env(safe-area-inset-right, 0px);
+/* v2026.12.14c: LEAP 英単語帳と同じデザイン（紫のアクセント・帯のないヘッダー・浮かぶピル型タブバー・横スライドのレール） */
+:root, html[data-theme="light"] {
+  --accent: #5B3FE0; --accent2: #4A30C8; --grad-a: #5B3FE0; --grad-b: #7556F0;
+  --bg: #F4F2FA; --card: #FFFFFF; --text: #1F1A2E; --sub: #6E6780;
+  --fill: #F4F2FA; --pill: #EFEFF2; --soft: rgba(91,63,224,0.10);
+  --tabbar-bg: #FFFFFF; --tabbar-line: #E6E1F0;
+  --shadow: 0 8px 24px rgba(31,26,46,0.08);
+  --danger: #D1456B; --ok: #1F9D5C; --warn: #A3660A;
+  --ok-bg: rgba(31,157,92,0.11); --ng-bg: rgba(209,69,107,0.11); --warn-bg: rgba(163,102,10,0.12);
+  --tried: #BDB6CE; --track: #EAE7F2;
+  --r-l: 18px; --r-m: 14px; --r-s: 10px;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
 }
 html[data-theme="dark"] {
-  --accent: #7DB3D1;
-  --accent2: #9CC6DE;
-  --header-1: #7DB3D1;
-  --header-2: #3A7A9A;
-  --bg: #000000;
-  --card: #1C1C1C;
-  --text: #F2F2F2;
-  --sub: #9A9A9A;
-  --fill: rgba(255,255,255,0.07);
-  --fill2: rgba(255,255,255,0.11);
-  --border: rgba(255,255,255,0.10);
-  --tabbar-bg: #1C1C1C;
-  --tabbar-border: rgba(255,255,255,0.10);
-  --tab-pill-bg: rgba(255,255,255,0.10);
-  --soft: rgba(125,179,209,0.16);
-  --shadow: 0 1px 2px rgba(0,0,0,0.4);
-  --danger: #FF453A;
-  --danger-soft: rgba(255,69,58,0.14);
-  --warn: #E7B169;
-  --warn-soft: #3A2E14;
-  --ok: #30D158;
-  --ok-soft: rgba(48,209,88,0.14);
-  --undet-fill: #4A4A4A;
-  color-scheme: dark;
+  --accent: #A58CFF; --accent2: #C2B0FF; --grad-a: #5B3FE0; --grad-b: #7556F0;
+  --bg: #121018; --card: #1C1826; --text: #EEEAF6; --sub: #A39BB3;
+  --fill: #262132; --pill: #2A2534; --soft: rgba(165,140,255,0.16);
+  --tabbar-bg: #1C1826; --tabbar-line: rgba(255,255,255,0.10);
+  --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  --danger: #E78098; --ok: #3FBF7F; --warn: #E7B169;
+  --ok-bg: rgba(63,191,127,0.15); --ng-bg: rgba(231,128,152,0.15); --warn-bg: rgba(231,177,105,0.15);
+  --tried: #7A7291; --track: #2A2534;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
-html, body {
-  margin: 0; padding: 0;
-  background: var(--bg); color: var(--text);
+html, body { margin: 0; padding: 0; background: var(--bg); touch-action: manipulation; }
+body {
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
-  font-size: 15px; line-height: 1.5;
-  overflow-x: hidden; overflow-wrap: anywhere;
-  -webkit-text-size-adjust: 100%;
-  touch-action: manipulation;
+  color: var(--text); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
-button, input, select, textarea { font-family: inherit; font-size: 15px; color: inherit; }
-input, select { font-size: 16px; }
-button { cursor: pointer; appearance: none; background: none; border: 0; padding: 0; margin: 0; }
-button, a, input, select, textarea, label, summary, details { touch-action: manipulation; }
-img { max-width: 100%; height: auto; }
-#app { min-height: 100vh; max-width: 600px; margin: 0 auto; padding-bottom: calc(100px + var(--safe-b)); min-width: 0; }
-.appbar {
-  padding: calc(10px + var(--safe-t)) 14px 10px;
-  background: var(--bg); color: var(--text);
-  border-bottom: 1px solid var(--border);
-  min-width: 0;
-}
-.appbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-.appbar-text { flex: 1; min-width: 0; }
-.appbar h1 { margin: 0; font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.appbar p { margin: 2px 0 0; font-size: 11px; color: var(--sub); overflow-wrap: anywhere; }
-.appbar .icon-btn, .icon-btn {
-  flex: none; width: 38px; height: 38px; border-radius: 50%;
-  display: grid; place-items: center; color: var(--sub);
-  background: var(--card); border: 1px solid var(--border);
-}
-.appbar .icon-btn svg { width: 18px; height: 18px; }
-#main { padding: 14px; overflow-x: hidden; min-width: 0; }
-.tab-page { display: none; min-width: 0; }
-.tab-page.active { display: block; }
-.section-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 0 10px; min-width: 0; }
-.section-h:first-child { margin-top: 0; }
-.section-h h2 { margin: 0; font-size: 13px; font-weight: 700; color: var(--sub); letter-spacing: .04em; }
-.section-h .sub { font-size: 12px; color: var(--sub); text-align: right; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; margin-bottom: 12px; }
-.card.padded { padding: 14px; }
-.row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; min-width: 0; border-top: 1px solid var(--border); }
-.row:first-child { border-top: 0; }
-button.row { width: 100%; text-align: left; }
-.grow { flex: 1 1 auto; min-width: 0; }
-.row-title { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; word-break: break-word; }
-.row-meta { font-size: 12.5px; color: var(--sub); margin-top: 2px; overflow-wrap: anywhere; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-width: 0; }
-.chip { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: var(--soft); color: var(--accent); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
-.chip.warn { background: var(--warn-soft); color: var(--warn); }
-.chip.danger { background: var(--danger-soft); color: var(--danger); }
-.chip.ok { background: var(--ok-soft); color: var(--ok); }
-.chip.gray { background: var(--border); color: var(--sub); }
-.empty { padding: 26px 14px; text-align: center; color: var(--sub); font-size: 13.5px; }
-.btn, .primary, .secondary, .danger-btn, .ghost {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: 14.5px; font-weight: 600;
-  width: 100%; border: 1px solid var(--border); background: var(--card); color: var(--text);
-  text-align: center;
-}
-.primary { background: linear-gradient(135deg, var(--header-1), var(--header-2)); color: #fff; border: none; box-shadow: 0 6px 18px rgba(30,77,107,0.35); }
-.secondary { background: var(--card); }
-.danger-btn { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
-.ghost { background: transparent; color: var(--sub); border-color: transparent; }
-.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.btn-row > * { flex: 1 1 0; min-width: 0; }
-.btn:disabled, .primary:disabled, .secondary:disabled, .danger-btn:disabled { opacity: .45; cursor: default; }
-.btn svg, .primary svg, .secondary svg { width: 18px; height: 18px; flex: none; }
-nav.tabbar {
-  position: fixed; left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r));
-  bottom: calc(8px + var(--safe-b)); max-width: 456px; margin: 0 auto;
-  display: flex; gap: 2px; padding: 6px;
-  background: var(--tabbar-bg); border: 1px solid var(--tabbar-border); border-radius: 26px;
-  box-shadow: 0 10px 28px rgba(20, 36, 33, 0.16); z-index: 200;
-}
-html[data-theme="dark"] nav.tabbar { box-shadow: 0 10px 28px rgba(0,0,0,0.45); }
-.tab-btn {
-  flex: 1; min-height: 50px; min-width: 0; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 2px; background: none; border: none;
-  border-radius: 18px; color: var(--sub); padding: 4px 2px;
-}
-.tab-btn svg { width: 21px; height: 21px; flex: none; }
-.tab-btn span { font-size: 10.5px; line-height: 1.1; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tab-btn.active { background: var(--tab-pill-bg); color: var(--accent); }
-#overlay { position: fixed; inset: 0; background: rgba(10,16,15,.45); z-index: 240; display: none; align-items: flex-end; justify-content: center; padding: 0; }
-#overlay.show { display: flex; }
-.sheet { width: 100%; max-width: 520px; max-height: min(88dvh, 88vh); overflow-y: auto; overflow-x: hidden; background: var(--card); border-radius: 20px 20px 0 0; padding: 16px 16px calc(16px + var(--safe-b)); min-width: 0; box-shadow: var(--shadow); }
-.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.sheet h3 { margin: 0; font-size: 17px; font-weight: 700; }
-.sheet h4 { margin: 18px 0 6px; font-size: 13px; font-weight: 700; color: var(--sub); }
-.sheet p.note, p.note { font-size: 12.5px; color: var(--sub); margin: 4px 0; }
-.sheet .icon-btn svg { width: 16px; height: 16px; }
-#toast { position: fixed; left: 50%; bottom: calc(84px + var(--safe-b)); transform: translateX(-50%) translateY(12px); background: var(--text); color: var(--bg); font-size: 13px; font-weight: 650; padding: 8px 14px; border-radius: 999px; opacity: 0; pointer-events: none; z-index: 260; max-width: calc(100% - 28px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity .2s, transform .2s; }
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.hidden { display: none !important; }
-button { transition: transform .15s cubic-bezier(.2,.7,.3,1), background .18s, color .18s; }
-button:active { transform: scale(0.97); }
-button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  button:active { transform: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-}
+button, input, select, textarea { font-family: inherit; font-size: 16px; color: inherit; }
+button { cursor: pointer; }
+button, a, input, select, textarea, label, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+svg { flex: none; }
 
-/* 共通の小物 */
-.notice { font-size: 12.5px; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; overflow-wrap: anywhere; background: var(--soft); color: var(--text); }
-.notice.warn { color: var(--warn); background: var(--warn-soft); font-weight: 600; }
-.notice.danger { color: var(--danger); background: var(--danger-soft); font-weight: 600; }
-.notice b { font-weight: 800; }
-.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.kpi { background: var(--soft); border-radius: 14px; padding: 10px 8px; text-align: center; min-width: 0; }
-.kpi .v { font-size: 22px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.kpi .v small { font-size: 12px; font-weight: 700; margin-left: 1px; }
-.kpi .l { font-size: 11px; color: var(--sub); font-weight: 600; }
-.bar { position: relative; height: 8px; background: var(--border); border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
-.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
-.bar.ok > i { background: var(--ok); }
-.scorebar { position: relative; margin: 8px 0 2px; }
-.scorebar .bar { margin: 0; height: 10px; }
-.scorebar .mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--warn); border-radius: 1px; }
-.small { font-size: 12px; color: var(--sub); }
-.tgls { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.tgl { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 13.5px; font-weight: 600; color: var(--text); max-width: 100%; }
-.tgl.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-html[data-theme="dark"] .tgl.on { color: #0b1a24; }
-.tgl:disabled { opacity: .5; cursor: default; }
-.tgl.mini { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
-.seg { display: flex; background: var(--border); border-radius: 12px; padding: 3px; gap: 3px; min-width: 0; }
-.seg button { flex: 1 1 0; min-width: 0; min-height: 38px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--sub); padding: 0 4px; }
-.seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
-.field-label { font-size: 12.5px; font-weight: 700; color: var(--sub); margin: 14px 0 6px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.field-label:first-child { margin-top: 0; }
-.field-label .lnk { font-size: 12px; color: var(--accent); font-weight: 600; flex: none; }
-.input { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; background: var(--bg); color: var(--text); }
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.inl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--sub); font-weight: 600; min-width: 0; }
-.status-line { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13.5px; }
-.status-line:first-child { border-top: 0; }
-.status-line span:first-child { color: var(--sub); }
-.status-line span:last-child { font-weight: 700; text-align: right; }
+#app { min-height: 100vh; max-width: 600px; margin: 0 auto; padding-bottom: calc(104px + var(--safe-b)); }
+
+/* ヘッダー（帯なし・タイトル固定） */
+.appbar { padding: calc(16px + var(--safe-t)) calc(20px + var(--safe-r)) 6px calc(20px + var(--safe-l)); }
+.appbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.appbar-text { flex: 1; }
+.appbar h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appbar p { margin: 3px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--sub); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: var(--r-m); display: grid; place-items: center; color: var(--sub); background: transparent; border: none; padding: 0; margin: 0; transition: background-color .2s ease, color .2s ease; }
+.icon-btn:hover { background: var(--soft); color: var(--accent); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* 画面 */
+.tab-page { display: none; padding: 12px calc(16px + var(--safe-r)) 24px calc(16px + var(--safe-l)); }
+.tab-page.active { display: block; }
+h2.view-title { margin: 6px 0 16px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+h3.sec-title { margin: 24px 0 12px; font-size: 15px; font-weight: 700; }
+.card { background: var(--card); border-radius: var(--r-l); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px; }
+.card > :first-child { margin-top: 0; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.card-head .t { font-size: 15px; font-weight: 700; }
+.card-head .s { font-size: 12px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.field { margin-bottom: 22px; }
+.field-label { display: block; font-size: 13px; color: var(--sub); margin-bottom: 8px; font-weight: 600; }
+.empty { color: var(--sub); text-align: center; padding: 32px 0; font-size: 14px; }
+
+/* ボタン */
+.btn { min-height: 48px; border-radius: var(--r-m); border: none; background: var(--card); color: var(--text); padding: 0 18px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; line-height: 1.3; }
+.btn svg { width: 18px; height: 18px; }
+.btn.primary { background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); color: #fff; }
+.btn.ghost { background: var(--fill); }
+.btn.danger { color: var(--danger); }
+.btn.danger.fillred { background: var(--danger); color: #fff; }
+.btn.block { width: 100%; }
+.btn.big { min-height: 56px; font-size: 17px; font-weight: 700; }
+.btn[disabled] { opacity: .45; }
+.btn[aria-pressed="true"] { background: var(--soft); color: var(--accent); }
+.btn-row { display: flex; gap: 10px; margin-top: 14px; }
+.btn-row > .btn { flex: 1; }
+.btn, .chip, .seg button, .tab-btn, .choice, .row { transition: background-color .2s ease, color .2s ease, transform .14s cubic-bezier(.22,1,.36,1); }
+.btn:active, .chip:active, .seg button:active, .tab-btn:active, .choice:active, .row:active { transform: scale(.97); }
+
+/* セグメント */
+.seg { display: flex; background: var(--card); border-radius: var(--r-m); padding: 4px; gap: 4px; }
+.card .seg, .sheet .card .seg { background: var(--fill); }
+.seg button { flex: 1; min-height: 44px; border-radius: var(--r-s); border: none; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; padding: 4px 4px; line-height: 1.25; }
+.seg button.on { background: var(--pill); color: var(--accent); }
+.card .seg button.on { background: var(--card); }
+.seg button .n { display: block; font-size: 11px; color: var(--sub); font-weight: 600; }
+.seg button.on .n { color: var(--accent); }
+
+/* 横スライドのレール（LEAP と同じ: 3つ表示＋次がのぞく） */
+.rail { --rail-peek: 28px; --rail-gap: 8px; --rail-fade: 26px; position: relative; width: 100%; }
+.rail-row {
+  display: flex; flex-wrap: nowrap; gap: var(--rail-gap); overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  scrollbar-width: none; padding: 2px 0 4px; width: 100%;
+  --fade-l: 0px; --fade-r: var(--rail-fade);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+.rail-row::-webkit-scrollbar { display: none; }
+.rail-row.can-left { --fade-l: var(--rail-fade); }
+.rail-row:not(.can-right) { --fade-r: 0px; }
+.chip {
+  flex: 0 0 calc((100% - 2 * var(--rail-gap) - var(--rail-peek)) / 3);
+  scroll-snap-align: start; border: none; background: var(--card); color: var(--text);
+  border-radius: var(--r-m); padding: 8px 4px; min-height: 64px; text-align: center; font-size: 13px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.25;
+  -webkit-user-select: none; user-select: none;
+}
+.chip b { font-size: 14px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.chip.wrap b { white-space: normal; font-size: 13px; }
+.chip .rest { font-size: 11px; color: var(--sub); white-space: nowrap; }
+.chip.sm { min-height: 52px; }
+.chip.on { background: var(--accent); color: #fff; }
+html[data-theme="dark"] .chip.on { color: #1C1826; }
+.chip.on .rest { color: rgba(255,255,255,0.85); }
+html[data-theme="dark"] .chip.on .rest { color: rgba(28,24,38,0.8); }
+.rail-nav { display: none; }
+
+/* タグ */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; line-height: 1.3; padding: 3px 9px; border-radius: 999px; background: var(--pill); color: var(--sub); white-space: nowrap; }
+.tag.ok { background: var(--ok-bg); color: var(--ok); }
+.tag.ng { background: var(--ng-bg); color: var(--danger); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.tag.ac { background: var(--soft); color: var(--accent); }
+
+/* 進捗バー */
+.pbar { position: relative; flex: 1; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.pbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+.lbar { position: relative; width: 100%; height: 12px; border-radius: 999px; overflow: hidden; background: var(--track); }
+.lbar .tried, .lbar .done { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.lbar .tried { background: var(--tried); }
+.lbar .done { background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); }
+.lgd { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 12px; color: var(--sub); }
+.lgd span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lgd b { color: var(--text); font-weight: 800; }
+@media (min-width: 900px) { h3.sec-title.first { margin-top: 0; } }
+.lgd i { width: 10px; height: 10px; border-radius: 50%; background: var(--track); }
+.lgd i.a { background: var(--tried); }
+.lgd i.c { background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); }
+
+/* 数字のボックス（LEAP の結果表示と同じ） */
+.stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--fill); border-radius: var(--r-m); padding: 12px 6px; text-align: center; }
+.stat .num { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat .num small { font-size: 13px; font-weight: 700; margin-left: 1px; }
+.stat .lbl { font-size: 12px; color: var(--sub); margin-top: 2px; }
+.big-score { text-align: center; font-size: 52px; font-weight: 800; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.big-score small { font-size: 20px; color: var(--sub); font-weight: 700; }
+.big-sub { text-align: center; font-size: 13px; color: var(--sub); margin: 6px 0 16px; }
+.line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; font-size: 14px; }
+.line > span:first-child { color: var(--sub); }
+.line > span:last-child { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.line .reach { color: var(--ok); }
+.line .far { color: var(--danger); }
+.years { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.years div { background: var(--fill); border-radius: var(--r-s); text-align: center; font-size: 11px; color: var(--sub); padding: 6px 2px; line-height: 1.3; }
+.years b { display: block; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.scorebar { position: relative; margin: 16px 0 6px; }
+.scorebar .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 999px; background: var(--text); }
+
+/* 解答中のバー */
+.runbar { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.runbar .icon-btn { margin-left: -8px; }
+.runbar .cnt { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exbar { position: sticky; top: 0; z-index: 50; background: var(--bg); display: flex; align-items: center; gap: 14px; padding: calc(8px + var(--safe-t)) 0 12px; margin: -4px 0 6px; }
+.exbar .timer { font-size: 30px; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+.exbar .timer.low { color: var(--danger); }
+.exbar .mid { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.exbar .mid .cnt { font-size: 13px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exbar .mid .pbar { flex: none; width: 100%; }
+.exbar .btn { min-height: 44px; padding: 0 14px; font-size: 14px; flex: none; }
 
 /* 問題 */
-.q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--sub); }
-.q-top .lnk { color: var(--accent); font-weight: 600; font-size: 13px; padding: 6px 0; flex: none; }
-.q-meta { font-size: 12px; color: var(--sub); font-weight: 600; }
-.q-stem { font-size: 15.5px; line-height: 1.65; margin: 8px 0 0; white-space: pre-line; }
-.fig { margin: 12px 0 0; }
-.fig button { display: block; width: 100%; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
-.fig img { display: block; width: 100%; max-width: 100%; height: auto; }
-.fig .cap { font-size: 11.5px; color: var(--sub); margin-top: 4px; }
-.choice { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 12px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); margin-top: 8px; min-height: 44px; color: var(--text); line-height: 1.55; }
-.choice .cn { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: 13px; margin-top: 1px; }
-.choice .ct { flex: 1 1 auto; min-width: 0; font-size: 14.5px; }
-.choice.sel { border-color: var(--accent); background: var(--soft); }
-.choice.sel .cn { background: var(--accent); color: #fff; }
-.choice.static { cursor: default; }
-details.cx { border: 1.5px solid var(--border); border-radius: 14px; margin-top: 8px; background: var(--card); overflow: hidden; }
-details.cx > summary { list-style: none; display: flex; align-items: flex-start; gap: 10px; padding: 12px; cursor: pointer; min-height: 44px; }
-details.cx > summary::-webkit-details-marker { display: none; }
-details.cx .cn { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: 13px; margin-top: 1px; }
-details.cx .ct { flex: 1 1 auto; min-width: 0; font-size: 14.5px; line-height: 1.55; }
-details.cx .chev { flex: none; width: 18px; height: 18px; color: var(--sub); margin-top: 4px; transition: transform .2s; }
-details.cx[open] .chev { transform: rotate(180deg); }
-details.cx.is-ans { border-color: var(--ok); background: var(--ok-soft); }
-details.cx.is-ans .cn { background: var(--ok); color: #fff; }
-details.cx.is-miss { border-color: var(--danger); background: var(--danger-soft); }
-details.cx.is-miss .cn { background: var(--danger); color: #fff; }
-.cx-body { padding: 0 12px 12px 48px; font-size: 13.5px; }
-.ex-item { margin-top: 8px; }
-.ex-item:first-child { margin-top: 0; }
-.ex-item .k { font-size: 11.5px; font-weight: 700; color: var(--sub); }
-.ex-item .v { white-space: pre-line; overflow-wrap: anywhere; }
-.mark-ok { color: var(--ok); font-weight: 800; }
-.mark-ng { color: var(--danger); font-weight: 800; }
-.result-banner { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; font-weight: 800; font-size: 16px; margin-top: 12px; }
-.result-banner svg { width: 22px; height: 22px; flex: none; }
-.result-banner.ok { background: var(--ok-soft); color: var(--ok); }
-.result-banner.ng { background: var(--danger-soft); color: var(--danger); }
-.result-banner .rb-sub { font-size: 12.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
-.ex-card { margin-top: 12px; }
-.ex-card h3 { margin: 0 0 8px; font-size: 14px; }
-
-/* 本番 */
-.exam-bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 8px; padding: calc(8px + var(--safe-t)) 12px 8px; margin: -14px -14px 12px; background: var(--bg); border-bottom: 1px solid var(--border); }
-.exam-bar .timer { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); flex: none; }
-.exam-bar .timer.low { color: var(--danger); }
-.exam-bar .eb-mid { flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: var(--sub); line-height: 1.3; }
-.exam-bar .eb-end { flex: none; width: auto; min-height: 36px; padding: 0 12px; border-radius: 12px; font-size: 13px; }
-.qgrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
-.qgrid button { min-height: 32px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--sub); background: var(--card); padding: 0; }
-.qgrid button.done { background: var(--soft); color: var(--accent); }
-.qgrid button.cur { border: 2px solid var(--accent); color: var(--accent); }
-.qgrid button.ok { background: var(--ok-soft); color: var(--ok); }
-.qgrid button.ng { background: var(--danger-soft); color: var(--danger); }
-.set-row { padding: 12px 14px; border-top: 1px solid var(--border); }
-.set-row:first-child { border-top: 0; }
-.set-row .t { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.set-row .t span:last-child { flex: none; }
-.set-row .d { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
-.set-row.off .t { color: var(--sub); }
-.big-score { font-size: 40px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.big-score small { font-size: 18px; color: var(--sub); }
-
-/* 成績 */
-.subj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.subj-h .n { font-weight: 800; font-size: 15px; }
-.subj-h .s { font-size: 12px; color: var(--sub); flex: none; }
-.years { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
-.years div { background: var(--soft); border-radius: 8px; padding: 4px 2px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--sub); }
-.years div b { display: block; font-size: 12.5px; color: var(--text); font-variant-numeric: tabular-nums; }
-.dist { font-weight: 800; color: var(--accent); }
-.dist.reach { color: var(--ok); }
-
-/* カレンダー */
-.cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.cal-nav .cal-title { font-size: 15px; font-weight: 700; }
-.cal-nav button { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; }
-.cal-nav button svg { width: 16px; height: 16px; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-.cal-dow { font-size: 10.5px; font-weight: 700; color: var(--sub); text-align: center; padding: 0 0 4px; }
-.cal-day { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 50px; padding: 4px 0; border-radius: 8px; background: transparent; }
-.cal-day.blank { pointer-events: none; }
-.cal-num { width: 24px; height: 24px; line-height: 24px; border-radius: 50%; font-size: 13px; font-weight: 600; text-align: center; }
-.cal-day.today .cal-num { background: var(--accent); color: #fff; font-weight: 800; }
-html[data-theme="dark"] .cal-day.today .cal-num { color: #0b1a24; }
-.cal-day.selected { box-shadow: inset 0 0 0 2px var(--accent); }
-.cal-day.exam .cal-num { box-shadow: inset 0 0 0 2px var(--warn); }
-.cal-cnt { font-size: 10px; font-weight: 700; line-height: 1.2; color: var(--sub); white-space: nowrap; }
-.cal-day.hit .cal-cnt { color: var(--ok); }
-.cal-day.part .cal-cnt { color: var(--accent); }
-.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--sub); margin-top: 8px; }
-.legend span { display: inline-flex; align-items: center; gap: 4px; }
-.legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-
-/* 図の拡大 */
-.zoom-box { overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; background: #fff; max-height: 70vh; }
-.zoom-box img { display: block; width: 100%; max-width: none; height: auto; }
-.zoom-box.x2 img { width: 200%; }
-
-/* ===== v2026.12.14b: 背景を無彩色のグレーに／罫線を減らす／余白を広げる／角丸を3段階に統一 ===== */
-:root { --r-l: 16px; --r-m: 12px; --r-s: 8px; --pad: 18px; }
-@media (min-width: 700px) { :root { --r-l: 20px; --r-m: 14px; --r-s: 10px; --pad: 24px; } }
-#main { padding: 18px 16px; }
-.appbar { padding: calc(14px + var(--safe-t)) 16px 12px; border-bottom: 0; }
-.appbar p { margin-top: 3px; }
-.appbar .icon-btn, .icon-btn { border: 0; box-shadow: var(--shadow); }
-.section-h { margin: 28px 0 12px; }
-.section-h:first-child { margin-top: 0; }
-.card { border: 0; border-radius: var(--r-l); margin-bottom: 14px; }
-.card.padded { padding: var(--pad); }
-.row { padding: 16px var(--pad); gap: 12px; border-top: 0; }
-.row-meta { margin-top: 4px; }
-.chips { gap: 8px; margin-top: 8px; }
-.chip { border-radius: var(--r-s); padding: 3px 9px; }
-.chip.gray { background: var(--fill); }
-.empty { padding: 32px var(--pad); }
-.btn, .primary, .secondary, .danger-btn, .ghost { min-height: 48px; border-radius: var(--r-m); border: 0; }
-.btn, .secondary { background: var(--fill); }
-.btn-row { gap: 10px; margin-top: 14px; }
-nav.tabbar { border: 0; border-radius: 999px; padding: 8px; }
-.tab-btn { border-radius: 999px; }
-.sheet { border-radius: var(--r-l) var(--r-l) 0 0; padding: 20px 20px calc(20px + var(--safe-b)); }
-.sheet-head { margin-bottom: 10px; }
-.sheet h4 { margin: 24px 0 8px; }
-.notice { border-radius: var(--r-m); padding: 12px 14px; margin: 0 0 14px; background: var(--fill); }
-.kpis { gap: 10px; }
-.kpis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.kpi { background: var(--fill); border-radius: var(--r-m); padding: 14px 8px; }
-.bar { border-radius: 999px; margin: 16px 0 8px; }
-.bar > i { border-radius: 999px; }
-.tgls { gap: 8px; }
-.tgl { border: 0; background: var(--fill); min-height: 40px; padding: 0 14px; }
-.tgl.on { background: var(--accent); }
-.tgl.mini { min-height: 36px; }
-.tgls + .note { margin-top: 12px; }
-.seg { background: var(--fill); border-radius: var(--r-m); }
-.seg button { min-height: 42px; border-radius: calc(var(--r-m) - 3px); }
-.seg button.on { box-shadow: var(--shadow); }
-.field-label { margin: 22px 0 8px; }
-.input { border: 0; background: var(--fill); border-radius: var(--r-m); min-height: 48px; padding: 0 14px; }
-.status-line { border-top: 0; padding: 10px 0; }
-.q-top { margin-bottom: 14px; }
-.q-stem { line-height: 1.8; margin-top: 10px; }
-.fig { margin-top: 16px; }
-.fig button { border-radius: var(--r-m); }
-.choice { border: 0; background: var(--fill); border-radius: var(--r-m); padding: 14px; gap: 12px; margin-top: 10px; }
-.choice .cn, details.cx .cn { background: var(--card); }
+.qcard { padding: 20px; }
+.q-meta { font-size: 12px; color: var(--sub); font-weight: 600; letter-spacing: 0.02em; }
+.q-stem { margin: 12px 0 0; font-size: 16px; line-height: 1.8; font-weight: 600; white-space: pre-wrap; }
+.fig { margin-top: 14px; }
+.fig button { display: block; width: 100%; padding: 0; border: none; background: var(--fill); border-radius: var(--r-m); overflow: hidden; }
+.fig img { display: block; max-width: 100%; margin: 0 auto; background: #fff; }
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice { width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left; background: var(--card); border: none; border-radius: var(--r-m); padding: 14px 16px; box-shadow: var(--shadow); color: var(--text); font-size: 15px; line-height: 1.7; }
+.choice .cn, .cx summary .cn { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 800; margin-top: 1px; }
+.choice .ct, .cx summary .ct { flex: 1; }
 .choice.sel { background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); }
-details.cx { border: 0; background: var(--fill); border-radius: var(--r-m); margin-top: 10px; }
-details.cx > summary { padding: 14px; gap: 12px; }
-.cx-body { padding: 0 16px 16px 52px; line-height: 1.7; }
-details.cx.is-ans { background: var(--ok-soft); }
-details.cx.is-miss { background: var(--danger-soft); }
+.choice.sel .cn { background: var(--accent); color: #fff; }
+.rb { display: flex; align-items: center; gap: 10px; border-radius: var(--r-m); padding: 14px 16px; font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+.rb svg { width: 24px; height: 24px; }
+.rb.ok { background: var(--ok-bg); color: var(--ok); }
+.rb.ng { background: var(--ng-bg); color: var(--danger); }
+.rb .sub { font-size: 12px; font-weight: 700; opacity: .85; }
+.cx { background: var(--card); border-radius: var(--r-m); box-shadow: var(--shadow); overflow: hidden; }
+.cx.is-ans { background: var(--ok-bg); box-shadow: inset 0 0 0 2px var(--ok); }
+.cx.is-miss { background: var(--ng-bg); box-shadow: inset 0 0 0 2px var(--danger); }
+.cx summary { list-style: none; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; font-size: 15px; line-height: 1.7; }
+.cx summary::-webkit-details-marker { display: none; }
+.cx summary .chev { width: 18px; height: 18px; color: var(--sub); margin-top: 5px; transition: transform .2s ease; }
+.cx[open] summary .chev { transform: rotate(180deg); }
+.cx.is-ans summary .cn { background: var(--ok); color: #fff; }
+.cx.is-miss summary .cn { background: var(--danger); color: #fff; }
+.cx-body { padding: 0 16px 16px 56px; }
 .ex-item { margin-top: 12px; }
-.result-banner { border-radius: var(--r-m); padding: 14px 16px; margin-top: 14px; }
-.exam-bar { margin: -18px -16px 14px; padding: calc(10px + var(--safe-t)) 16px 10px; border-bottom: 0; }
-.exam-bar .eb-end { border-radius: var(--r-m); }
-.qgrid { gap: 6px; }
-.qgrid button { border: 0; background: var(--fill); border-radius: var(--r-s); min-height: 36px; }
-.qgrid button.cur { box-shadow: inset 0 0 0 2px var(--accent); border: 0; }
-.set-row { padding: 18px var(--pad); border-top: 0; }
-.set-row .d { margin-top: 4px; line-height: 1.6; }
-.years { gap: 6px; }
-.years div { background: var(--fill); border-radius: var(--r-s); padding: 6px 2px; }
-.cal-nav button { background: var(--fill); }
-.cal-day { border-radius: var(--r-s); }
-.legend { margin-top: 12px; }
-.zoom-box { border-radius: var(--r-m); }
-.side-hint { display: none; }
+.ex-item:first-child { margin-top: 0; }
+.ex-item .k { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+.ex-item .v { font-size: 14px; line-height: 1.75; white-space: pre-wrap; }
+.ex-card h3 { margin: 0 0 14px; font-size: 15px; }
+.after { margin-top: 16px; }
+.qnav { display: flex; gap: 10px; margin-top: 16px; }
+.qnav .btn { flex: 1; }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.qgrid button { min-height: 44px; border: none; border-radius: var(--r-s); background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.qgrid button.done { background: var(--soft); color: var(--accent); }
+.qgrid button.cur { box-shadow: inset 0 0 0 2px var(--accent); }
+.qgrid button.ok { background: var(--ok-bg); color: var(--ok); }
+.qgrid button.ng { background: var(--ng-bg); color: var(--danger); }
 
-/* ===== 大画面（iPad・Mac）。iPhone（〜430px）の見た目は変えない v2026.12.14a ===== */
-.side-only { display: none; }
-.cols, .col { min-width: 0; }
-.cols > .col > .section-h:first-child { margin-top: 18px; }
-.cols:first-child > .col:first-child > .section-h:first-child { margin-top: 0; }
+/* 一覧の行 */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: none; border-radius: var(--r-m); padding: 14px 16px; color: var(--text); box-shadow: var(--shadow); }
+.row .grow { flex: 1; }
+.row .row-title { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.row .row-meta { font-size: 12px; color: var(--sub); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .tags { margin-top: 6px; }
+.row > svg { width: 18px; height: 18px; color: var(--sub); }
 
-/* iPad 縦（700px〜）: 1カラムのまま、文字とタップ領域を大きく */
-@media (min-width: 700px) {
-  html, body { font-size: 16px; }
-  body, #main { overflow-x: clip; } /* 本番の時間バーを画面上に固定できるようにする（スクロール枠を作らない） */
-  button, input, select, textarea { font-size: 16px; }
-  #app { max-width: 780px; padding-bottom: calc(116px + var(--safe-b)); }
-  .appbar { padding: calc(18px + var(--safe-t)) 28px 14px; }
-  .appbar h1 { font-size: 22px; }
-  .appbar p { font-size: 13px; margin-top: 3px; }
-  .appbar .icon-btn, .icon-btn { width: 48px; height: 48px; }
-  .appbar .icon-btn svg { width: 22px; height: 22px; }
-  #main { padding: 26px 28px; }
-  .section-h { margin: 32px 0 14px; }
-  .section-h h2 { font-size: 14px; }
-  .section-h .sub { font-size: 13px; }
-  .card { margin-bottom: 18px; }
-  .row { padding: 18px var(--pad); gap: 12px; }
-  .row-title { font-size: 16.5px; }
-  .row-meta { font-size: 14px; }
-  .chip { font-size: 12.5px; padding: 3px 10px; }
-  .empty { font-size: 15px; padding: 32px 18px; }
-  .btn, .primary, .secondary, .danger-btn, .ghost { min-height: 54px; font-size: 16.5px; }
-  .btn-row { gap: 12px; margin-top: 14px; }
-  nav.tabbar { max-width: 580px; padding: 8px; }
-  .tab-btn { min-height: 60px; }
-  .tab-btn svg { width: 24px; height: 24px; }
-  .tab-btn span { font-size: 12.5px; }
-  .notice { font-size: 14px; padding: 12px 16px; }
-  p.note, .sheet p.note { font-size: 14px; }
-  .kpi { padding: 14px 10px; }
-  .kpi .v { font-size: 28px; }
-  .kpi .l { font-size: 12.5px; }
-  .bar { height: 10px; }
-  .small { font-size: 13px; }
-  .tgl { min-height: 46px; padding: 0 18px; font-size: 15px; }
-  .tgl.mini { min-height: 44px; padding: 0 14px; font-size: 14.5px; }
-  .tgls { gap: 8px; }
-  .seg button { min-height: 48px; font-size: 15px; }
-  .field-label { font-size: 13.5px; margin: 18px 0 8px; }
-  .field-label .lnk { font-size: 14px; padding: 6px 0; }
-  .input { min-height: 52px; font-size: 17px; }
-  .status-line { font-size: 15px; padding: 10px 0; }
-  .q-top { font-size: 14px; margin-bottom: 14px; }
-  .q-top .lnk { font-size: 15px; padding: 10px 0; }
-  .q-meta { font-size: 13.5px; }
-  .q-stem { font-size: 18.5px; line-height: 1.85; margin-top: 12px; }
-  .fig .cap { font-size: 12.5px; }
-  .choice { padding: 16px 18px; gap: 14px; min-height: 62px; margin-top: 12px; }
-  .choice .cn, details.cx .cn { width: 32px; height: 32px; font-size: 15px; }
-  .choice .ct, details.cx .ct { font-size: 17px; line-height: 1.7; }
-  details.cx { margin-top: 12px; }
-  details.cx > summary { padding: 16px 18px; gap: 14px; min-height: 62px; }
-  .cx-body { padding: 0 20px 20px 64px; font-size: 15.5px; line-height: 1.8; }
-  .ex-item { margin-top: 12px; }
-  .ex-item .k { font-size: 12.5px; }
-  .result-banner { font-size: 18px; padding: 16px 18px; }
-  .result-banner .rb-sub { font-size: 14px; }
-  .ex-card h3 { font-size: 16px; }
-  .exam-bar { padding: calc(12px + var(--safe-t)) 28px 12px; margin: -26px -28px 18px; }
-  .exam-bar .timer { font-size: 24px; }
-  .exam-bar .eb-mid { font-size: 13px; }
-  .exam-bar .eb-end { min-height: 44px; font-size: 14.5px; }
-  .qgrid { gap: 6px; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
-  .qgrid button { min-height: 46px; font-size: 14.5px; }
-  .set-row { padding: 20px var(--pad); }
-  .set-row .t { font-size: 16px; }
-  .set-row .d { font-size: 14px; }
-  .subj-h .n { font-size: 17px; }
-  .subj-h .s { font-size: 13px; }
-  .years div { font-size: 12.5px; padding: 6px 2px; }
-  .years div b { font-size: 14.5px; }
-  .big-score { font-size: 48px; }
-  .cal-nav .cal-title { font-size: 17px; }
-  .cal-nav button { width: 44px; height: 44px; }
-  .cal-dow { font-size: 12px; }
-  .cal-day { min-height: 66px; }
-  .cal-num { width: 30px; height: 30px; line-height: 30px; font-size: 15px; }
-  .cal-cnt { font-size: 11.5px; }
-  .legend { font-size: 13px; }
-  #toast { bottom: calc(112px + var(--safe-b)); font-size: 14.5px; padding: 10px 18px; }
-  #overlay { align-items: center; padding: 24px; }
-  .sheet { max-width: 640px; border-radius: var(--r-l); padding: 28px; max-height: min(86dvh, 86vh); }
-  .sheet h3 { font-size: 20px; }
-  .sheet h4 { font-size: 14px; }
-  .sheet .icon-btn svg { width: 18px; height: 18px; }
+/* ホーム */
+.resume .t { font-size: 15px; font-weight: 700; }
+.resume .s { font-size: 13px; color: var(--sub); margin-top: 2px; }
+.resume .btn-row { margin-top: 14px; }
+.home-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+/* シート（設定・解説） */
+#overlay { position: fixed; inset: 0; z-index: 400; background: rgba(10, 8, 20, 0.45); display: none; align-items: flex-end; justify-content: center; }
+#overlay.show { display: flex; }
+.sheet { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border-radius: var(--r-l) var(--r-l) 0 0; padding: 18px calc(16px + var(--safe-r)) calc(28px + var(--safe-b)) calc(16px + var(--safe-l)); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sheet-head h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.sheet .field:last-child { margin-bottom: 0; }
+.input { width: 100%; min-height: 48px; border-radius: var(--r-m); border: none; background: var(--card); color: var(--text); padding: 0 14px; font-size: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.inl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--sub); font-weight: 600; }
+.ver { text-align: center; font-size: 12px; color: var(--sub); margin-top: 24px; letter-spacing: 0.08em; }
+.zoom-box { overflow: auto; border-radius: var(--r-m); background: #fff; max-height: 64vh; }
+.zoom-box img { display: block; width: 100%; }
+.zoom-box.x2 img { width: 200%; max-width: none; }
+.confirm-txt { font-size: 15px; margin: 0 0 6px; }
+
+#toast { position: fixed; left: 50%; bottom: calc(100px + var(--safe-b)); transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 600; max-width: calc(100vw - 32px); text-align: center; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* タブバー（LEAP と同じ浮かぶピル型） */
+nav.tabbar {
+  position: fixed; left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r)); bottom: calc(8px + var(--safe-b));
+  max-width: 456px; margin: 0 auto; display: flex; gap: 2px; background: var(--tabbar-bg);
+  border: 1px solid var(--tabbar-line); border-radius: 28px; padding: 6px; box-shadow: 0 10px 28px rgba(31,26,46,0.16); z-index: 200;
+}
+html[data-theme="dark"] nav.tabbar { box-shadow: 0 10px 28px rgba(0,0,0,0.45); }
+.tab-btn { flex: 1; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: none; border-radius: 22px; color: var(--sub); padding: 4px 2px; }
+.tab-btn svg { width: 22px; height: 22px; }
+.tab-btn span { font-size: 11px; line-height: 1.1; white-space: nowrap; }
+.tab-btn.active { background: var(--pill); color: var(--accent); }
+@media (max-width: 360px) {
+  .tab-page { padding-left: calc(12px + var(--safe-l)); padding-right: calc(12px + var(--safe-r)); }
+  .appbar { padding-left: calc(16px + var(--safe-l)); padding-right: calc(12px + var(--safe-r)); }
+  .rail { --rail-peek: 22px; --rail-gap: 6px; --rail-fade: 20px; }
+  .chip b { font-size: 13px; }
+  .chip .rest { font-size: 10px; }
+  .seg button { font-size: 13px; }
+  .card { padding: 16px; }
+  .stat .num { font-size: 21px; }
+  .exbar .timer { font-size: 26px; }
+  .cx-body { padding-left: 16px; }
 }
 
-/* Mac・iPad横・iPad Pro縦（900px〜）: 左サイドバー＋中央にまとめた本文 */
+/* iPad 縦（700px〜） */
+@media (min-width: 700px) {
+  #app { max-width: 720px; }
+  .tab-page { padding: 16px 32px 32px; }
+  .appbar { padding-left: 32px; padding-right: 28px; }
+}
+
+/* Mac・iPad 横（900px〜）: 左サイドバー。Mac 用の指定はこの中だけ */
 @media (min-width: 900px) {
-  :root { --side-w: 88px; }
-  #app { max-width: none; margin: 0; padding-left: calc(var(--side-w) + var(--safe-l)); padding-bottom: 48px; }
-  .appbar { padding: calc(22px + var(--safe-t)) max(40px, calc((100% - 1180px) / 2 + 40px)) 18px; }
-  .appbar h1 { font-size: 26px; }
-  .appbar p { font-size: 14px; }
-  #main { max-width: 1180px; margin: 0 auto; padding: 36px 40px 64px; }
-  .tab-page { max-width: 780px; margin-left: auto; margin-right: auto; }
-  .exam-bar { margin: -36px -40px 20px; padding-left: 40px; padding-right: 40px; }
+  #app { max-width: none; margin: 0 0 0 96px; padding-bottom: 40px; }
+  .appbar, .tab-page { max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .appbar { padding: 24px 40px 4px; }
+  .tab-page { padding: 16px 40px 40px; }
   nav.tabbar {
-    left: 0; right: auto; top: 0; bottom: 0; width: var(--side-w); max-width: none; margin: 0;
-    flex-direction: column; justify-content: flex-start; gap: 6px;
-    padding: calc(24px + var(--safe-t)) 8px 16px calc(8px + var(--safe-l));
-    border-radius: 0; border: 0;
-    box-shadow: none; overflow-y: auto;
+    left: 0; right: auto; top: 0; bottom: 0; width: 96px; max-width: none; margin: 0;
+    flex-direction: column; justify-content: flex-start; gap: 6px; border-radius: 0; border: none;
+    box-shadow: none; padding: 24px 12px; background: var(--card);
   }
   html[data-theme="dark"] nav.tabbar { box-shadow: none; }
-  .tab-btn { flex: none; min-height: 68px; border-radius: var(--r-m); }
-  .tab-btn.side-only { display: flex; }
+  .tab-btn { flex: none; min-height: 64px; border-radius: var(--r-m); gap: 4px; }
   .tab-btn span { font-size: 12px; }
-  #toast { left: calc(50% + var(--side-w) / 2); bottom: 32px; }
-  #overlay { padding-left: calc(24px + var(--side-w)); }
-
-  /* 解く・本番の問題画面: 左に問題文と図、右に選択肢と解説（1100px〜） */
-  @media (hover: hover) and (pointer: fine) {
-    .choice:hover { background: var(--fill2); }
-    .choice.sel:hover { background: var(--soft); }
-    details.cx > summary:hover { background: var(--fill); }
-    .tgl:hover, .seg button:hover, .qgrid button:hover, .cal-day:hover, .icon-btn:hover { background: var(--fill2); }
-    .tgl.on:hover { background: var(--accent); }
-    .seg button.on:hover { background: var(--card); }
-    button.row:hover { background: var(--fill); }
-    .tab-btn:hover { background: var(--fill); }
-    .primary:hover { filter: brightness(1.06); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+  .setup-wide { max-width: 880px; }
+  .rail-row { cursor: grab; }
+  .rail-nav {
+    display: flex; align-items: center; justify-content: center; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px; padding: 0; border-radius: 50%; border: none; background: var(--card); color: var(--text);
+    box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 2;
   }
-
-  @media (min-width: 1100px) {
-    #page-home, #page-stats, #page-exam:has(.cols), .tab-page:has(.qlay) { max-width: none; }
-    .qlay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; align-items: start; }
-    .qlay > .qcard { display: contents; }
-    .qlay .qa, .qlay .qb { background: var(--card); border-radius: var(--r-l); box-shadow: var(--shadow); padding: 30px; margin-bottom: 18px; min-width: 0; }
-    .qlay .qb > .choice:first-child, .qlay .qb > .notice:first-child { margin-top: 0; }
-    .qlay .qa { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; overflow-x: hidden; }
-    .qlay .qb { grid-column: 2; grid-row: 1; }
-    .qlay > .ex-card, .qlay > .qnext, .qlay > .card:not(.qcard) { grid-column: 2; }
-    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
-    .cols.home { grid-template-rows: auto 1fr; }
-    .cols.home > .ha { grid-column: 1; grid-row: 1; }
-    .cols.home > .hb { grid-column: 2; grid-row: 1 / span 2; }
-    .cols.home > .hc { grid-column: 1; grid-row: 2; }
-    .cols > .col > .section-h:first-child, .cols:first-child > .col:first-child > .section-h:first-child { margin-top: 0; }
-    .cols:not(:first-child) { margin-top: 24px; }
-    .subj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
-  }
+  .rail-nav svg { width: 16px; height: 16px; }
+  .rail-nav.prev { left: -12px; }
+  .rail-nav.next { right: -12px; }
+  .rail:hover .rail-nav.show, .rail:focus-within .rail-nav.show { opacity: .92; pointer-events: auto; }
+  .chip, .row, .choice, .cx summary, .qgrid button { cursor: pointer; }
+  .subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 24px; }
+  #overlay { align-items: center; }
+  .sheet { max-width: 600px; border-radius: var(--r-l); max-height: 86vh; padding: 24px; }
+  #toast { bottom: 32px; }
+  .exbar { padding-top: 10px; }
+  .choice:hover, .row:hover { filter: brightness(1.03); }
 }
-
-/* 左サイドバーを広げる（1280px〜） */
+@media (min-width: 1100px) {
+  .qlay { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
+  .qlay .qa { position: sticky; top: 16px; }
+  .qlay.exam .qa { top: 86px; }
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+}
 @media (min-width: 1280px) {
-  :root { --side-w: 232px; }
-  nav.tabbar { padding: calc(28px + var(--safe-t)) 14px 20px calc(14px + var(--safe-l)); gap: 6px; }
-  nav.tabbar::before { content: "一級建築士 過去問"; display: block; font-size: 15px; font-weight: 800; color: var(--text); padding: 0 16px 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tab-btn { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 54px; padding: 0 16px; }
-  .tab-btn svg { width: 22px; height: 22px; }
-  .tab-btn span { font-size: 15px; }
-  @media (hover: hover) and (pointer: fine) {
-    .side-hint { display: block; margin-top: auto; padding: 16px; font-size: 12.5px; line-height: 1.9; color: var(--sub); }
-    .side-hint b { display: block; color: var(--text); font-weight: 700; margin-bottom: 2px; }
-  }
+  #app { margin-left: 232px; }
+  nav.tabbar { width: 232px; padding: 28px 16px; }
+  .tab-btn { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 16px; }
+  .tab-btn span { font-size: 14px; font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
@@ -552,7 +365,7 @@ details.cx.is-miss { background: var(--danger-soft); }
   <header class="appbar">
     <div class="appbar-row">
       <div class="appbar-text">
-        <h1 id="appTitle">一級建築士</h1>
+        <h1 id="appTitle">一級建築士 過去問</h1>
         <p id="appbarSub"></p>
       </div>
       <button type="button" class="icon-btn" id="settingsBtn" aria-label="設定" data-act="open-settings">
@@ -563,32 +376,26 @@ details.cx.is-miss { background: var(--danger-soft); }
   <main id="main">
     <section class="tab-page active" id="page-home"></section>
     <section class="tab-page" id="page-solve"></section>
-    <section class="tab-page" id="page-review"></section>
-    <section class="tab-page" id="page-stats"></section>
     <section class="tab-page" id="page-exam"></section>
+    <section class="tab-page" id="page-stats"></section>
   </main>
   <nav class="tabbar" id="tabbar" aria-label="メイン">
     <button type="button" class="tab-btn active" data-tab="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
       <span>ホーム</span>
     </button>
     <button type="button" class="tab-btn" data-tab="solve">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
-      <span>解く</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+      <span>練習</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="review">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 8v4l3 2"></path></svg>
-      <span>復習</span>
-    </button>
-    <button type="button" class="tab-btn" data-tab="stats">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
-      <span>成績</span>
-    </button>
-    <button type="button" class="tab-btn side-only" data-tab="exam">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
+    <button type="button" class="tab-btn" data-tab="exam">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
       <span>本番</span>
     </button>
-    <div class="side-hint" aria-hidden="true"><b>キー操作</b>1〜5　選択肢<br>Enter　次へ・解説<br>← →　前後（本番）<br>Esc　シートを閉じる</div>
+    <button type="button" class="tab-btn" data-tab="stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
+      <span>成績</span>
+    </button>
   </nav>
 </div>
 <div id="overlay" aria-hidden="true">
@@ -626,7 +433,7 @@ details.cx.is-miss { background: var(--danger-soft); }
   // 定数
   // ===================================================================
   var TZ = "Asia/Tokyo";
-  var APP_VERSION = "v2026.12.14b";
+  var APP_VERSION = "v2026.12.14c";
   var K_PROG = "ichikyu_progress_v1";
   var K_DAILY = "ichikyu_daily_v1";
   var K_SET = "ichikyu_settings_v1";
@@ -636,25 +443,18 @@ details.cx.is-miss { background: var(--danger-soft); }
   var BASIC_CUTOFF = { "計画": 11, "環境設備": 11, "法規": 16, "構造": 16, "施工": 13, "総得点": 90 };
   var TOTAL_MAX = 125;
   var DEFAULT_EXAM_DATE = "2027-07-25";
-  // 本番モードの練習セット（1科目だけ。時間は公式の合算時間を問題数で按分した目安）
   // 本番モードのセット。parts の科目がすべて収録されていれば選べる（データから判定）。
   // prorated: true は公式の合算時間を問題数で按分した目安、false は公式の試験時間そのもの。
-  var OFFICIAL_12 = "公式は学科Ⅰ・Ⅱを合わせて2時間で40問。";
-  var OFFICIAL_45 = "公式は学科Ⅳ・Ⅴを合わせて2時間45分で55問。";
   var EXAM_SETS = {
-    gakka12: { name: "学科Ⅰ・Ⅱ（計画＋環境・設備）", short: "学科Ⅰ・Ⅱ", parts: [{ subject: "計画", count: 20 }, { subject: "環境設備", count: 20 }], min: 120, prorated: false,
-      official: "公式は学科Ⅰ・Ⅱを合わせて2時間（9:40–11:40）で40問。", fallback: "計画20問・按分60分の練習だけ出す。" },
-    keikaku: { name: "計画のみ（練習）", short: "計画のみ", parts: [{ subject: "計画", count: 20 }], min: 60, prorated: true, official: OFFICIAL_12 },
-    kankyo: { name: "環境・設備のみ（練習）", short: "環境・設備のみ", parts: [{ subject: "環境設備", count: 20 }], min: 60, prorated: true, official: OFFICIAL_12 },
-    gakka3: { name: "学科Ⅲ（法規）", short: "学科Ⅲ", parts: [{ subject: "法規", count: 30 }], min: 105, prorated: false, official: "公式は1時間45分（12:55–14:40）で30問。" },
-    gakka45: { name: "学科Ⅳ・Ⅴ（構造＋施工）", short: "学科Ⅳ・Ⅴ", parts: [{ subject: "構造", count: 30 }, { subject: "施工", count: 25 }], min: 165, prorated: false,
-      official: "公式は学科Ⅳ・Ⅴを合わせて2時間45分（15:15–18:00）で55問。", fallback: "施工25問・按分75分の練習だけ出す。" },
-    sekou: { name: "施工のみ（練習）", short: "施工のみ", parts: [{ subject: "施工", count: 25 }], min: 75, prorated: true, official: OFFICIAL_45 }
+    gakka12: { short: "学科Ⅰ・Ⅱ", parts: [{ subject: "計画", count: 20 }, { subject: "環境設備", count: 20 }], min: 120, prorated: false },
+    keikaku: { short: "計画のみ", parts: [{ subject: "計画", count: 20 }], min: 60, prorated: true },
+    kankyo: { short: "環境・設備のみ", parts: [{ subject: "環境設備", count: 20 }], min: 60, prorated: true },
+    gakka3: { short: "学科Ⅲ", parts: [{ subject: "法規", count: 30 }], min: 105, prorated: false },
+    gakka45: { short: "学科Ⅳ・Ⅴ", parts: [{ subject: "構造", count: 30 }, { subject: "施工", count: 25 }], min: 165, prorated: false },
+    sekou: { short: "施工のみ", parts: [{ subject: "施工", count: 25 }], min: 75, prorated: true }
   };
   var EXAM_SET_ORDER = ["gakka12", "keikaku", "kankyo", "gakka3", "gakka45", "sekou"];
-  // 将来、肢が一部しか無い問題が入ったとき用（いまのデータでは使われない）
-  var INCOMPLETE_MSG = "この問題は選択肢の一部だけ収録。他の選択肢は未収録";
-  var TAB_TITLES = { home: "一級建築士", solve: "解く", review: "復習", stats: "成績", exam: "本番モード" };
+  var COUNT_OPTS = [10, 20, 50, 0];
 
   var SVG = {
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -678,12 +478,12 @@ details.cx.is-miss { background: var(--danger-soft); }
   var examSession = loadJSON(K_EXAM, null);
   var tab = "home";
   var filt = null;
-  var sess = { solve: null, review: null };
+  var run = null;            // 練習の解答セッション（解く・復習・要確認・解き直し）
   var openDetails = {};
   var examSetup = { set: "keikaku", mode: "year", year: 2026, years: [] };
   var examResult = null;
-  var calMonth = null, calSel = null;
   var examTimer = null;
+  var railPos = {};
 
   function loadJSON(key, def) {
     try {
@@ -703,19 +503,21 @@ details.cx.is-miss { background: var(--danger-soft); }
     return {
       examDate: DEFAULT_EXAM_DATE,
       examDateProvisional: true,
-      dailyQuotaOverride: null,
-      quotaMode: "auto",
       cutoffMode: "basic",
       cutoff: clone(BASIC_CUTOFF),
       reviewClearStreak: 1,
-      theme: "light",
-      lastFilter: null
+      theme: "auto",
+      lastFilter: null,
+      uiV: 3
     };
   }
+  // 旧版の項目（ノルマの設定など）は読み込んでも使わない。保存データは消さない。
   function loadSettings() {
     var d = defaultSettings();
     var s = loadJSON(K_SET, {});
+    var fresh = !("uiV" in s);
     Object.keys(d).forEach(function (k) { if (!(k in s)) s[k] = d[k]; });
+    if (fresh) { s.theme = s.theme === "dark" ? "dark" : "auto"; s.uiV = 3; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s.examDate || ""))) s.examDate = DEFAULT_EXAM_DATE;
     if (!s.cutoff || typeof s.cutoff !== "object") s.cutoff = clone(BASIC_CUTOFF);
     Object.keys(BASIC_CUTOFF).forEach(function (k) {
@@ -724,9 +526,8 @@ details.cx.is-miss { background: var(--danger-soft); }
     });
     var r = parseInt(s.reviewClearStreak, 10);
     s.reviewClearStreak = isFinite(r) && r >= 1 && r <= 9 ? r : 1;
-    if (["auto", "twice", "manual"].indexOf(s.quotaMode) < 0) s.quotaMode = "auto";
     if (s.cutoffMode !== "manual") s.cutoffMode = "basic";
-    if (s.theme !== "dark") s.theme = "light";
+    if (["auto", "light", "dark"].indexOf(s.theme) < 0) s.theme = "auto";
     return s;
   }
   function saveProgress() { saveJSON(K_PROG, progress); }
@@ -750,20 +551,11 @@ details.cx.is-miss { background: var(--danger-soft); }
   }
   function today() { return ymd(getNow()); }
   function ymdToDate(s) { return new Date(s + "T12:00:00+09:00"); }
-  function addDays(s, n) { return ymd(new Date(ymdToDate(s).getTime() + n * 86400000)); }
   function daysBetween(a, b) { return Math.round((ymdToDate(b).getTime() - ymdToDate(a).getTime()) / 86400000); }
-  function dowSun0(s) {
-    var w = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short" }).format(ymdToDate(s));
-    return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(w);
-  }
-  function jpDate(s) {
-    var p = s.split("-");
-    return parseInt(p[0], 10) + "年" + parseInt(p[1], 10) + "月" + parseInt(p[2], 10) + "日（" + "日月火水木金土".charAt(dowSun0(s)) + "）";
-  }
   function mmss(ms) {
     if (ms < 0) ms = 0;
-    var t = Math.ceil(ms / 1000), m = Math.floor(t / 60), s = t % 60;
-    return m + ":" + (s < 10 ? "0" : "") + s;
+    var t = Math.ceil(ms / 1000), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
 
   // ===================================================================
@@ -784,6 +576,7 @@ details.cx.is-miss { background: var(--danger-soft); }
     var ov = document.getElementById("overlay");
     ov.classList.add("show");
     ov.setAttribute("aria-hidden", "false");
+    document.getElementById("sheet").scrollTop = 0;
   }
   function closeSheet() {
     var ov = document.getElementById("overlay");
@@ -799,12 +592,7 @@ details.cx.is-miss { background: var(--danger-soft); }
     return a;
   }
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
-  function qLabel(q) { return SUBJ_DISP[q.subject] + " " + q.year + "年 No." + q.number; }
-  function confChip(c) {
-    if (c === "要確認") return '<span class="chip warn">確度: 要確認（解説の裏付けが弱い）</span>';
-    if (c) return '<span class="chip gray">確度: ' + esc(c) + "</span>";
-    return "";
-  }
+  function qLabel(q) { return SUBJ_DISP[q.subject] + " " + q.year + " No." + q.number; }
   function subjQs(s) { return Q.filter(function (q) { return q.subject === s; }); }
   function recordedSubjects() { return SUBJ_ORDER.filter(function (s) { return subjQs(s).length > 0; }); }
   function yearsOf(subjs) {
@@ -818,15 +606,43 @@ details.cx.is-miss { background: var(--danger-soft); }
     return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
   }
   function cutoffOf(k) { return settings.cutoffMode === "manual" ? settings.cutoff[k] : BASIC_CUTOFF[k]; }
-  function cutoffLabel() {
-    return settings.cutoffMode === "manual"
-      ? "合格基準点は手入力の値。令和9年の公式基準は未発表。"
-      : "令和9年の公式基準は未発表。基本水準（各科目過半＋総得点90）で表示している。";
-  }
-  function examDateLabel() {
-    return settings.examDate + (settings.examDateProvisional ? "（仮／公式日程は未発表）" : "");
-  }
   function isCorrectChoice(q, n) { return q.answers.indexOf(n) >= 0; }
+  function seg(act, items, cur) {
+    return '<div class="seg" role="group">' + items.map(function (it) {
+      return '<button type="button" class="' + (String(it.v) === String(cur) ? "on" : "") + '" data-act="' + act + '" data-v="' + esc(it.v) + '"' + (it.dis ? " disabled" : "") + ">" + esc(it.t) + (it.n != null ? '<span class="n">' + esc(it.n) + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+  }
+  function chip(act, v, title, rest, on, extra) {
+    return '<button type="button" class="chip' + (extra ? " " + extra : "") + (on ? " on" : "") + '" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + (on ? "true" : "false") + '"><b>' + esc(title) + "</b>" + (rest != null ? '<span class="rest">' + esc(rest) + "</span>" : "") + "</button>";
+  }
+  function rail(id, inner) {
+    return '<div class="rail" data-rail="' + id + '"><div class="rail-row">' + inner + '</div>' +
+      '<button type="button" class="rail-nav prev" data-act="rail" data-v="-1" aria-label="前へ" tabindex="-1">' + SVG.left + "</button>" +
+      '<button type="button" class="rail-nav next" data-act="rail" data-v="1" aria-label="次へ" tabindex="-1">' + SVG.right + "</button></div>";
+  }
+  function field(label, inner) { return '<div class="field"><span class="field-label">' + esc(label) + "</span>" + inner + "</div>"; }
+  function pbar(p) { return '<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><i style="width:' + p + '%"></i></div>'; }
+  // レールの横スクロール位置を再描画のあとも保つ
+  function initRails() {
+    document.querySelectorAll(".tab-page.active .rail").forEach(function (r) {
+      var id = r.getAttribute("data-rail"), row = r.querySelector(".rail-row");
+      var upd = function () {
+        var max = row.scrollWidth - row.clientWidth;
+        row.classList.toggle("can-left", row.scrollLeft > 2);
+        row.classList.toggle("can-right", row.scrollLeft < max - 2);
+        r.querySelector(".rail-nav.prev").classList.toggle("show", row.scrollLeft > 2);
+        r.querySelector(".rail-nav.next").classList.toggle("show", row.scrollLeft < max - 2);
+        railPos[id] = row.scrollLeft;
+      };
+      if (railPos[id] != null) row.scrollLeft = railPos[id];
+      else {
+        var on = row.querySelector(".chip.on");
+        if (on && on.offsetLeft + on.offsetWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - 8;
+      }
+      row.addEventListener("scroll", upd, { passive: true });
+      upd();
+    });
+  }
 
   // ===================================================================
   // 記録
@@ -850,79 +666,59 @@ details.cx.is-miss { background: var(--danger-soft); }
     }
     return p;
   }
+  // 日ごとの解答数（画面には出さない。旧版の保存形式のまま足すだけ）
   function addDaily(answered, correct) {
     var t = today();
-    var qi = quotaInfo();
     var r = daily[t] || { answered: 0, correct: 0 };
     r.answered += answered;
     r.correct += correct;
-    if (!qi.expired && qi.quota != null) r.quota = qi.quota;
     daily[t] = r;
   }
-  function isSolved(id) { var p = progress[id]; return !!(p && p.correctCount > 0); }
-  function isCorrectNow(id) { var p = progress[id]; return !!(p && p.lastResult === "correct"); }
   function inReview(id) { var p = progress[id]; return !!(p && p.review); }
 
   // ===================================================================
-  // ノルマ
-  // ===================================================================
-  function quotaInfo() {
-    var t = today();
-    var rec = daily[t] || { answered: 0, correct: 0 };
-    var days = daysBetween(t, settings.examDate);
-    var info = { today: t, rec: rec, days: days, expired: days < 0, quota: null, basis: "" };
-    if (info.expired) return info;
-    var denom = Math.max(1, days);
-    var N = Q.length;
-    if (settings.quotaMode === "manual" && settings.dailyQuotaOverride > 0) {
-      info.quota = settings.dailyQuotaOverride;
-      info.basis = "手入力の値（設定で変更）";
-    } else if (settings.quotaMode === "twice") {
-      var done2 = 0;
-      Q.forEach(function (q) { var p = progress[q.id]; if (p) done2 += Math.min(2, p.attempts || 0); });
-      var remain = Math.min(2 * N, Math.max(0, 2 * N - done2 + rec.answered));
-      info.quota = Math.ceil(remain / denom);
-      info.basis = "全問を2周: 残り " + remain + "回 ÷ 残り " + denom + "日";
-    } else {
-      var unsolved = Q.filter(function (q) {
-        var p = progress[q.id];
-        return !p || !(p.correctCount > 0) || p.firstCorrectAt === t;
-      }).length;
-      info.quota = Math.ceil(unsolved / denom);
-      info.basis = "まだ正解していない収録問題 " + unsolved + "問 ÷ 残り " + denom + "日";
-    }
-    return info;
-  }
-
-  // ===================================================================
-  // 解く：絞り込み
+  // 練習：条件
   // ===================================================================
   function defaultFilter() {
-    return { subjects: ["計画"], years: [], fields: [], unansweredFirst: true, random: false, onlyCheck: false, onlyComplete: false };
+    return { subjects: recordedSubjects(), years: [], fields: [], target: "all", order: "unanswered", count: 20 };
   }
   function normFilter(f) {
     var d = defaultFilter();
     f = f && typeof f === "object" ? clone(f) : d;
+    // 旧版（unansweredFirst / random / onlyCheck）の保存値を読み替える
+    if (!("order" in f)) f.order = f.random && !f.unansweredFirst ? "random" : (f.unansweredFirst === false ? (f.random ? "random" : "number") : "unanswered");
+    if (!("target" in f)) f.target = f.onlyCheck ? "check" : "all";
+    if (!("count" in f)) f.count = 0;
     Object.keys(d).forEach(function (k) { if (!(k in f)) f[k] = d[k]; });
     var rec = recordedSubjects();
     f.subjects = (f.subjects || []).filter(function (s) { return rec.indexOf(s) >= 0; });
-    if (!f.subjects.length && rec.length) f.subjects = [rec[0]];
-    f.onlyComplete = false; // v2: 全問4肢のため絞り込みは廃止（v1 の保存値は無視）
+    if (!f.subjects.length) f.subjects = rec.slice();
+    if (["all", "review", "check"].indexOf(f.target) < 0) f.target = "all";
+    if (["unanswered", "number", "random"].indexOf(f.order) < 0) f.order = "unanswered";
+    if (COUNT_OPTS.indexOf(f.count) < 0) f.count = 20;
+    var ys = yearsOf(f.subjects), fs = fieldsOf(f.subjects);
+    f.years = (f.years || []).filter(function (y) { return ys.indexOf(y) >= 0; });
+    f.fields = (f.fields || []).filter(function (x) { return fs.indexOf(x) >= 0; });
     return f;
   }
-  function matchFilter(q, f) {
+  function matchBase(q, f) {
     if (f.subjects.indexOf(q.subject) < 0) return false;
     if (f.years.length && f.years.indexOf(q.year) < 0) return false;
     if (f.fields.length && f.fields.indexOf(q.field) < 0) return false;
-    if (f.onlyCheck && q.confidence !== "要確認") return false;
     return true;
   }
-  function orderQs(list, random, unansweredFirst) {
+  function matchFilter(q, f) {
+    if (!matchBase(q, f)) return false;
+    if (f.target === "review" && !inReview(q.id)) return false;
+    if (f.target === "check" && q.confidence !== "要確認") return false;
+    return true;
+  }
+  function orderQs(list, order) {
     list = list.slice().sort(function (a, b) {
       return SUBJ_ORDER.indexOf(a.subject) - SUBJ_ORDER.indexOf(b.subject) || a.year - b.year || a.number - b.number;
     });
-    if (random) shuffle(list);
-    if (!unansweredFirst) return list;
+    if (order === "random") return shuffle(list);
+    if (order !== "unanswered") return list;
     var un = [], wr = [], rest = [];
     list.forEach(function (q) {
       var p = progress[q.id];
@@ -932,51 +728,63 @@ details.cx.is-miss { background: var(--danger-soft); }
     });
     return un.concat(wr, rest);
   }
-  function newCur(id) { return { qid: id, choice: null, done: false, correct: null, unsure: false, pBefore: null, revealed: false }; }
-  function startSession(where, ids, label) {
-    if (!ids.length) { toast("該当する問題がありません"); return; }
-    sess[where] = { queue: ids, idx: 0, cur: newCur(ids[0]), n: 0, c: 0, label: label || "", finished: false };
-    openDetails = {};
+  function filterSummary(f) {
+    var rec = recordedSubjects();
+    var s = f.subjects.length === rec.length ? "全科目" : f.subjects.map(function (x) { return SUBJ_DISP[x]; }).join("・");
+    s += " / " + (f.years.length ? f.years.slice().sort().join("・") : "全年度");
+    if (f.fields.length) s += " / " + f.fields.join("・");
+    if (f.target === "review") s += " / 復習";
+    if (f.target === "check") s += " / 要確認";
+    return s;
   }
-  function startSolve(f) {
-    f = normFilter(f || filt);
-    settings.lastFilter = clone(f);
-    saveSettings();
-    var ids = orderQs(Q.filter(function (q) { return matchFilter(q, f); }), f.random, f.unansweredFirst).map(function (q) { return q.id; });
-    startSession("solve", ids, filterSummary(f));
+  function filterIds(f) {
+    var ids = orderQs(Q.filter(function (q) { return matchFilter(q, f); }), f.order).map(function (q) { return q.id; });
+    return f.count > 0 ? ids.slice(0, f.count) : ids;
+  }
+  function newCur(id) { return { qid: id, choice: null, done: false, correct: null, unsure: false, pBefore: null, revealed: false }; }
+  function startRun(ids, label, mode) {
+    if (!ids.length) { toast("該当する問題がありません"); return; }
+    run = { queue: ids, idx: 0, cur: newCur(ids[0]), n: 0, c: 0, label: label || "", finished: false, mode: mode || "all", log: [], open: true };
+    openDetails = {};
+    closeSheet();
     switchTab("solve", true);
   }
-  function filterSummary(f) {
-    var s = f.subjects.map(function (x) { return SUBJ_DISP[x]; }).join("・");
-    s += " / " + (f.years.length ? f.years.slice().sort().join(",") + "年" : "全年度");
-    if (f.fields.length) s += " / " + f.fields.join("・");
-    if (f.onlyCheck) s += " / 要確認のみ";
-    return s;
+  function startFromFilter() {
+    filt = normFilter(filt);
+    settings.lastFilter = clone(filt);
+    saveSettings();
+    startRun(filterIds(filt), filterSummary(filt), filt.target);
+  }
+  function startReview(firstId) {
+    var list = orderQs(Q.filter(function (q) { return inReview(q.id); }), "number").map(function (q) { return q.id; });
+    if (firstId) { list = list.filter(function (x) { return x !== firstId; }); list.unshift(firstId); }
+    startRun(list, "復習", "review");
   }
 
   // ===================================================================
   // 解答
   // ===================================================================
-  function finalize(where) {
-    var s = sess[where], c = s.cur;
+  function finalize() {
+    var s = run, c = s.cur;
     c.done = true;
     c.pBefore = progress[c.qid] ? clone(progress[c.qid]) : null;
     var wasReview = !!(c.pBefore && c.pBefore.review);
     progress[c.qid] = applyResult(c.pBefore, c.correct, c.unsure);
     addDaily(1, c.correct ? 1 : 0);
     s.n++; if (c.correct) s.c++;
+    s.log.push({ id: c.qid, ok: !!c.correct, a: c.choice });
     saveProgress(); saveDaily();
     var q = QMAP[c.qid];
     openDetails = {};
     q.choices.forEach(function (ch) {
       if (ch.n === c.choice || isCorrectChoice(q, ch.n) || !q.choicesComplete) openDetails[q.id + ":" + ch.n] = true;
     });
-    if (wasReview && progress[c.qid].cleared) toast("復習リストから外しました");
+    if (wasReview && progress[c.qid].cleared) toast("復習リストから外れた");
     render();
   }
-  function setUnsure(where, v) {
-    var s = sess[where]; if (!s || !s.cur) return;
-    var c = s.cur;
+  function setUnsure(v) {
+    if (!run || !run.cur) return;
+    var c = run.cur;
     c.unsure = v;
     if (c.done) {
       progress[c.qid] = applyResult(c.pBefore, c.correct, c.unsure);
@@ -984,12 +792,12 @@ details.cx.is-miss { background: var(--danger-soft); }
     }
     render();
   }
-  function nextQ(where) {
-    var s = sess[where]; if (!s) return;
-    s.idx++;
+  function nextQ() {
+    if (!run) return;
+    run.idx++;
     openDetails = {};
-    if (s.idx >= s.queue.length) { s.cur = null; s.finished = true; }
-    else s.cur = newCur(s.queue[s.idx]);
+    if (run.idx >= run.queue.length) { run.cur = null; run.finished = true; }
+    else run.cur = newCur(run.queue[run.idx]);
     render();
     window.scrollTo(0, 0);
   }
@@ -1000,15 +808,12 @@ details.cx.is-miss { background: var(--danger-soft); }
   function renderFigs(q) {
     if (!q.images || !q.images.length) return "";
     return q.images.map(function (src, i) {
-      return '<div class="fig"><button type="button" data-act="zoom" data-src="' + esc(src) + '" aria-label="図を拡大"><img src="' + esc(src) + '" alt="' + esc(qLabel(q)) + ' の図' + (i + 1) + '" loading="lazy"></button><div class="cap">図（タップで拡大）</div></div>';
+      return '<div class="fig"><button type="button" data-act="zoom" data-src="' + esc(src) + '" aria-label="図を拡大"><img src="' + esc(src) + '" alt="' + esc(qLabel(q)) + ' の図' + (i + 1) + '" loading="lazy"></button></div>';
     }).join("");
   }
-  function exItem(k, v, cls) {
+  function exItem(k, v) {
     if (v == null || String(v).trim() === "") return "";
-    return '<div class="ex-item' + (cls ? " " + cls : "") + '"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + "</div></div>";
-  }
-  function stmtMark(ok) {
-    return ok ? '<span class="mark-ok">○ 正しい記述</span>' : '<span class="mark-ng">× 誤りの記述</span>';
+    return '<div class="ex-item"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + "</div></div>";
   }
   // 選択肢ごとの解説（解答後・結果確認で使う）
   function renderChoiceDetail(q, ch, chosen) {
@@ -1017,251 +822,180 @@ details.cx.is-miss { background: var(--danger-soft); }
     var cls = "cx";
     if (isAns) cls += " is-ans";
     else if (chosen === ch.n) cls += " is-miss";
-    var badges = "";
-    if (isAns) badges += '<span class="chip ok">正答</span>';
-    if (chosen === ch.n) badges += '<span class="chip ' + (isAns ? "ok" : "danger") + '">あなたの解答</span>';
-    badges += ch.statementOk ? '<span class="chip gray">記述 ○</span>' : '<span class="chip gray">記述 ×</span>';
-    if (ch.confidence === "要確認") badges += '<span class="chip warn">要確認</span>';
-    var body = "";
-    body += exItem(ch.statementOk ? "解説" : "どこが誤りか（解説）", ch.why);
-    body += exItem("正しい内容", ch.correction);
-    body += exItem("根拠", ch.source);
-    if (!ch.why && !ch.correction && !ch.source) body += '<div class="ex-item"><div class="v small">この肢の個別解説は未収録。下の「問題全体の解説」を参照。</div></div>';
-    if (ch.confidence !== "要確認") body += '<div class="ex-item"><div class="k">確度</div><div class="v">' + esc(ch.confidence || "—") + "</div></div>";
-    return '<details class="' + cls + '" data-dk="' + esc(key) + '"' + (openDetails[key] ? " open" : "") + '><summary><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + '<span class="chips">' + badges + "</span></span>" + SVG.chev + '</summary><div class="cx-body">' + body + "</div></details>";
+    var tags = "";
+    if (isAns) tags += '<span class="tag ok">正答</span>';
+    if (chosen === ch.n) tags += '<span class="tag ' + (isAns ? "ok" : "ng") + '">あなたの解答</span>';
+    tags += '<span class="tag">' + (ch.statementOk ? "記述 ○" : "記述 ×") + "</span>";
+    if (ch.confidence === "要確認") tags += '<span class="tag warn">要確認</span>';
+    var body = exItem(ch.statementOk ? "解説" : "どこが誤りか", ch.why) + exItem("正しい内容", ch.correction) + exItem("根拠", ch.source);
+    if (!body) body = '<div class="ex-item"><div class="v">—</div></div>';
+    return '<details class="' + cls + '" data-dk="' + esc(key) + '"' + (openDetails[key] ? " open" : "") + '><summary><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + '<span class="tags">' + tags + "</span></span>" + SVG.chev + '</summary><div class="cx-body">' + body + "</div></details>";
   }
-  function multiAnswerNote(q) {
-    if (q.answers.length < 2) return "";
-    return '<div class="notice warn">公式は肢' + q.answers.join("と肢") + "の両方が正答。どれか一方を選べば正解。</div>";
+  function multiTag(q) {
+    return q.answers.length > 1 ? '<span class="tag warn">正答 肢' + q.answers.join("・肢") + "</span>" : "";
   }
   function renderWholeExplanation(q) {
-    var h = '<div class="card padded ex-card"><h3>問題全体の解説</h3>';
+    var h = '<div class="card ex-card"><h3>解説</h3>';
     h += exItem("問題の趣旨", q.intent);
     h += exItem("どこが誤りか", q.wrongPoint);
     h += exItem("正しい内容", q.correctContent);
     h += exItem("根拠", q.source);
-    h += '<div class="ex-item"><div class="k">確度</div><div class="v">' + (q.confidence === "要確認" ? '解説の根拠が弱い。公式資料で確かめること。' : esc(q.confidence || "—")) + "</div></div>";
     h += exItem("備考", q.note);
     h += "</div>";
     return h;
   }
   function renderQHead(q) {
     var h = '<div class="q-meta">' + esc(qLabel(q)) + " ・ " + esc(q.field) + "</div>";
-    var chips = "";
-    if (q.confidence === "要確認") chips += '<span class="chip warn">要確認：解説の確度が低い</span>';
-    if (q.images && q.images.length) chips += '<span class="chip gray">図あり</span>';
-    else if (q.hasFigure) chips += '<span class="chip gray">図あり（画像は未収録）</span>';
-    if (!q.choicesComplete) chips += '<span class="chip warn">選択肢の一部だけ収録</span>';
-    if (inReview(q.id)) chips += '<span class="chip danger">復習リスト</span>';
-    if (chips) h += '<div class="chips">' + chips + "</div>";
+    var tags = "";
+    if (q.confidence === "要確認") tags += '<span class="tag warn">要確認</span>';
+    if (inReview(q.id)) tags += '<span class="tag ng">復習</span>';
+    if (q.hasFigure && !(q.images && q.images.length)) tags += '<span class="tag">図は未収録</span>';
+    if (tags) h += '<div class="tags">' + tags + "</div>";
     h += '<p class="q-stem">' + esc(q.stem) + "</p>";
     h += renderFigs(q);
     return h;
   }
-  function unsureSeg(where, c) {
-    return '<div class="field-label">手ごたえ</div><div class="seg" role="group" aria-label="自信">' +
-      '<button type="button" class="' + (!c.unsure ? "on" : "") + '" data-act="unsure" data-where="' + where + '" data-v="0">自信あり</button>' +
-      '<button type="button" class="' + (c.unsure ? "on" : "") + '" data-act="unsure" data-where="' + where + '" data-v="1">自信なし</button></div>' +
-      '<p class="note">自信なしは正解でも復習に入る。</p>';
-  }
-  function renderQuestion(where, s) {
-    var c = s.cur, q = QMAP[c.qid];
-    var h = '<div class="q-top"><span>' + (s.idx + 1) + " / " + s.queue.length + "問" + (s.n ? "　正解 " + s.c + " / " + s.n : "") + '</span><button type="button" class="lnk" data-act="end-session" data-where="' + where + '">' + (where === "review" ? "復習一覧へ" : "条件を変える") + "</button></div>";
-    h += '<div class="qlay"><div class="card padded qcard"><div class="qa">' + renderQHead(q) + '</div><div class="qb">';
-    if (!q.choicesComplete) {
-      h += '<div class="notice warn" style="margin-top:12px">' + INCOMPLETE_MSG + "。</div>";
-    }
+  function renderQuestion() {
+    var s = run, c = s.cur, q = QMAP[c.qid];
+    var done = s.idx + (c.done ? 1 : 0);
+    var h = '<div class="runbar"><button type="button" class="icon-btn" data-act="run-close" aria-label="閉じる">' + SVG.close + "</button>" + pbar(pct(done, s.queue.length)) + '<span class="cnt">' + (s.idx + 1) + " / " + s.queue.length + "</span></div>";
+    h += '<div class="qlay"><div class="qa"><div class="card qcard">' + renderQHead(q) + '</div></div><div class="qb">';
     if (!c.done && q.choicesComplete) {
+      h += '<div class="choices">';
       q.choices.forEach(function (ch) {
-        h += '<button type="button" class="choice" data-act="answer" data-where="' + where + '" data-n="' + ch.n + '"><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + "</span></button>";
+        h += '<button type="button" class="choice" data-act="answer" data-n="' + ch.n + '"><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + "</span></button>";
       });
-    } else if (!c.done && !q.choicesComplete) {
-      var ch0 = q.choices[0];
+      h += "</div>";
+    } else if (!c.done) {
+      // 肢の一部だけ収録の問題（いまのデータには無い）: 自分で判定する
       if (!c.revealed) {
-        q.choices.forEach(function (ch) {
-          h += '<div class="choice static"><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + "</span></div>";
-        });
-        h += '<p class="note">収録されているのは公式正答の肢' + q.answers.join("・") + "だけ。" + (ch0 && ch0.statementOk ? "この記述が正しい理由" : "この記述のどこが誤りか") + "を考えてから解説を開く。</p>";
-        h += '<div class="btn-row"><button type="button" class="primary" data-act="reveal" data-where="' + where + '">解説を見る</button></div>';
+        h += '<div class="choices">';
+        q.choices.forEach(function (ch) { h += '<div class="choice"><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + "</span></div>"; });
+        h += '</div><div class="qnav"><button type="button" class="btn primary big" data-act="reveal">解説を見る</button></div>';
       } else {
+        h += '<div class="choices">';
         q.choices.forEach(function (ch) { openDetails[q.id + ":" + ch.n] = true; h += renderChoiceDetail(q, ch, null); });
-        h += '<p class="note">誤りの箇所を言えたかどうかで記録する。</p>';
-        h += '<div class="btn-row"><button type="button" class="btn" data-act="self" data-where="' + where + '" data-v="1">分かった（正解）</button><button type="button" class="btn" data-act="self" data-where="' + where + '" data-v="0">分からなかった</button></div>';
+        h += '</div><div class="qnav"><button type="button" class="btn ghost" data-act="self" data-v="1">分かった</button><button type="button" class="btn ghost" data-act="self" data-v="0">分からなかった</button></div>';
       }
     } else {
-      // 解答後
-      h += '<div class="result-banner ' + (c.correct ? "ok" : "ng") + '">' + (c.correct ? SVG.ok : SVG.ng) + '<div><div>' + (c.correct ? "正解" : "不正解") + '</div>' + (q.choicesComplete ? "" : '<div class="rb-sub">自己判定</div>') + "</div></div>";
-      h += multiAnswerNote(q);
-      h += '<p class="note" style="margin-top:10px">各肢をタップすると、記述の正誤・どこが誤りか・正しい内容・根拠が開く。</p>';
+      h += '<div class="rb ' + (c.correct ? "ok" : "ng") + '">' + (c.correct ? SVG.ok : SVG.ng) + "<span>" + (c.correct ? "正解" : "不正解") + (q.choicesComplete ? "" : ' <span class="sub">自己判定</span>') + "</span></div>";
+      if (q.answers.length > 1) h += '<div class="tags" style="margin:0 0 12px">' + multiTag(q) + "</div>";
+      h += '<div class="choices">';
       q.choices.forEach(function (ch) { h += renderChoiceDetail(q, ch, c.choice); });
-    }
-    h += "</div></div>";
-    if (c.done || c.revealed) h += renderWholeExplanation(q);
-    h += '<div class="card padded qnext">' + unsureSeg(where, c);
-    if (c.done) {
-      var p = progress[q.id];
-      if (where === "review" && p && !p.review) h += '<p class="note" style="color:var(--ok);font-weight:700">この問題は復習リストから外れた。</p>';
-      else if (p && p.review) h += '<p class="note">復習リスト: 連続 ' + (p.streak || 0) + " / " + settings.reviewClearStreak + " 回正解で外れる。</p>";
-      h += '<div class="btn-row"><button type="button" class="primary" data-act="next" data-where="' + where + '">' + (s.idx + 1 >= s.queue.length ? "結果を見る" : "次の問題へ") + SVG.right + "</button></div>";
+      h += "</div>";
+      h += '<div class="after">' + renderWholeExplanation(q) + "</div>";
+      h += seg("unsure", [{ v: 0, t: "自信あり" }, { v: 1, t: "自信なし" }], c.unsure ? 1 : 0);
+      h += '<div class="qnav"><button type="button" class="btn primary big" data-act="next">' + (s.idx + 1 >= s.queue.length ? "結果を見る" : "次の問題へ") + SVG.right + "</button></div>";
     }
     h += "</div></div>";
     return h;
   }
-  function renderFinished(where, s) {
-    var h = '<div class="card padded"><div class="subj-h"><span class="n">' + (where === "review" ? "復習" : "このセット") + 'は最後まで解いた</span></div>';
-    h += '<div class="big-score" style="margin-top:10px">' + s.c + "<small> / " + s.n + "</small></div>";
-    h += '<p class="note" style="text-align:center">' + esc(s.label) + "</p>";
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="end-session" data-where="' + where + '">' + (where === "review" ? "復習一覧へ" : "条件を変える") + '</button>';
-    if (where === "solve") h += '<button type="button" class="primary" data-act="continue">もう一度（未解答優先）</button>';
-    h += "</div></div>";
+  function resultRows(items, act) {
+    var h = '<div class="list">';
+    items.forEach(function (it) {
+      var q = QMAP[it.id]; if (!q) return;
+      h += '<button type="button" class="row" data-act="' + act + '" data-v="' + it.i + '"><div class="grow"><div class="row-title">' + (it.i + 1) + ". " + esc(qLabel(q)) + '</div><div class="row-meta">' + esc(q.intent || q.field) + '</div><div class="tags">' +
+        (it.ok ? '<span class="tag ok">正解</span>' : (it.a == null ? '<span class="tag">未解答</span>' : '<span class="tag ng">不正解</span>')) + (it.a != null ? '<span class="tag">解答 肢' + it.a + "</span>" : "") + '<span class="tag">正答 肢' + q.answers.join("・") + "</span></div></div>" + SVG.right + "</button>";
+    });
+    return h + "</div>";
+  }
+  function renderRunFinished() {
+    var s = run;
+    var wrong = [];
+    s.log.forEach(function (it, i) { if (!it.ok) wrong.push({ id: it.id, ok: false, a: it.a, i: i }); });
+    var h = '<h2 class="view-title">結果</h2><div class="card"><div class="big-score">' + s.c + "<small> / " + s.n + "</small></div>";
+    h += '<div class="big-sub">' + esc(s.label) + "</div>";
+    h += '<div class="stats3"><div class="stat"><div class="num">' + pct(s.c, s.n) + '<small>%</small></div><div class="lbl">正答率</div></div><div class="stat"><div class="num">' + s.c + '</div><div class="lbl">正解</div></div><div class="stat"><div class="num">' + (s.n - s.c) + '</div><div class="lbl">不正解</div></div></div>';
+    if (wrong.length) h += '<div class="btn-row"><button type="button" class="btn primary big" data-act="run-retry">' + SVG.redo + "間違えた問題を解き直す（" + wrong.length + "問）</button></div>";
+    h += '<div class="btn-row"><button type="button" class="btn ghost" data-act="run-again">もう一度</button><button type="button" class="btn ghost" data-act="run-end">条件を選ぶ</button></div></div>';
+    if (wrong.length) h += '<h3 class="sec-title">間違えた問題</h3>' + resultRows(wrong, "run-res-q");
     return h;
   }
 
   // ===================================================================
-  // 描画：ホーム
+  // 描画：練習（解く・復習）
   // ===================================================================
-  function renderQuotaCard() {
-    var qi = quotaInfo();
-    var h = '<div class="section-h"><h2>今日のノルマ</h2><span class="sub">' + esc(jpDate(qi.today)) + "</span></div>";
-    h += '<div class="card padded">';
-    if (qi.expired) {
-      h += '<div class="notice danger">試験日（' + esc(settings.examDate) + "）を過ぎた。試験日を更新してください。</div>";
-      h += '<div class="kpis"><div class="kpi"><div class="v">' + qi.rec.answered + '<small>問</small></div><div class="l">今日解いた</div></div><div class="kpi"><div class="v">' + qi.rec.correct + '<small>問</small></div><div class="l">正解</div></div><div class="kpi"><div class="v">—</div><div class="l">ノルマ停止中</div></div></div>';
-      h += '<div class="btn-row"><button type="button" class="primary" data-act="open-settings">試験日を更新する</button></div>';
-    } else {
-      var done = qi.quota > 0 && qi.rec.answered >= qi.quota;
-      h += '<div class="kpis two"><div class="kpi"><div class="v">' + qi.quota + '<small>問</small></div><div class="l">目標</div></div>' +
-        '<div class="kpi"><div class="v">' + qi.rec.answered + '<small>問</small></div><div class="l">達成（正解 ' + qi.rec.correct + "）</div></div></div>";
-      h += '<div class="bar' + (done ? " ok" : "") + '"><i style="width:' + Math.min(100, qi.quota ? pct(qi.rec.answered, qi.quota) : 100) + '%"></i></div>';
-      h += '<p class="note">' + (done ? '<b style="color:var(--ok)">今日のノルマ達成。</b>' : (qi.quota ? "あと " + Math.max(0, qi.quota - qi.rec.answered) + "問。" : "全問正解済み。")) + esc(qi.basis) + "（切り上げ）</p>";
-      h += '<p class="note">本番モードの解答もノルマに入る。</p>';
+  function renderPractice() {
+    var el = document.getElementById("page-solve");
+    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "読み込み中") + "</div>"; return; }
+    if (run && run.finished) { el.innerHTML = renderRunFinished(); return; }
+    if (run && run.cur && run.open) { el.innerHTML = renderQuestion(); return; }
+    filt = normFilter(filt || settings.lastFilter);
+    var f = filt, rec = recordedSubjects();
+    var h = '<h2 class="view-title">練習</h2><div class="setup-wide">';
+    if (run && run.cur) {
+      h += '<div class="card resume"><div class="card-head"><span class="t">途中</span><span class="s">' + (run.idx + 1) + " / " + run.queue.length + '</span></div>' + pbar(pct(run.idx, run.queue.length)) +
+        '<div class="s" style="margin-top:10px">' + esc(run.label) + '</div><div class="btn-row"><button type="button" class="btn primary" data-act="run-resume">' + SVG.play + '続きから</button><button type="button" class="btn ghost" data-act="run-discard">終わる</button></div></div>';
     }
-    h += "</div>";
-    return h;
-  }
-  function examSetsHtml(withStart) {
-    var h = '<div class="card">';
-    EXAM_SET_ORDER.forEach(function (k) {
-      var s = EXAM_SETS[k], ok = examAvailable(k);
-      if (!withStart && ok) return;
-      h += '<div class="set-row' + (ok ? "" : " off") + '" data-set-row="' + k + '"><div class="t"><span>' + esc(s.name) + '</span><span class="chip ' + (ok ? "ok" : "gray") + '">' + (ok ? "できる" : "選べない") + "</span></div>" +
-        '<div class="d">' + setCount(s) + "問・" + examTimeText(s) + "。" + (ok ? examPickText(s) + "<br>" + esc(s.official) : esc(examUnavailReason(k))) + "</div>" +
-        (withStart && ok ? '<div class="btn-row"><button type="button" class="primary" data-act="go-exam" data-v="' + k + '">' + SVG.timer + esc(s.short) + (s.prorated ? "の本番練習へ" : "の本番へ") + "</button></div>" : "") + "</div>";
+    h += '<div class="cols"><div class="col">';
+    var all = f.subjects.length === rec.length;
+    var sc = chip("f-subj-all", "", "全科目", Q.length + "問", all);
+    rec.forEach(function (sj) { sc += chip("f-subj", sj, SUBJ_DISP[sj], subjQs(sj).length + "問", !all && f.subjects.indexOf(sj) >= 0); });
+    h += field("科目", rail("subj", sc));
+    var base = Q.filter(function (q) { return f.subjects.indexOf(q.subject) >= 0; });
+    var yc = chip("f-year-all", "", "全年度", base.length + "問", !f.years.length);
+    yearsOf(f.subjects).slice().reverse().forEach(function (y) {
+      yc += chip("f-year", y, String(y), base.filter(function (q) { return q.year === y; }).length + "問", f.years.indexOf(y) >= 0);
     });
-    h += '<div class="set-row off"><div class="t"><span>全科目125問</span><span class="chip gray">作らない</span></div><div class="d">' + (SUBJ_ORDER.filter(function (x) { return !subjQs(x).length; }).length ? esc(SUBJ_ORDER.filter(function (x) { return !subjQs(x).length; }).map(function (x) { return SUBJ_DISP[x]; }).join("・")) + "が未収録のため、全科目125問のセットは作らない。" : "全科目125問のセットはまだ作っていない。") + '</div></div>';
-    h += "</div>";
-    return h;
-  }
-  function renderHome() {
-    var el = document.getElementById("page-home");
-    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "問題データを読み込み中") + "</div>"; return; }
-    var h = '<div class="cols home"><div class="col ha">' + renderQuotaCard();
-    if (examSession) {
-      h += '<div class="card padded"><div class="subj-h"><span class="n">本番モードの途中</span><span class="s">残り ' + mmss(examSession.endsAt - Date.now()) + '</span></div><div class="btn-row"><button type="button" class="primary" data-act="go-exam">' + SVG.play + "再開する</button></div></div>";
+    h += field("年度", rail("year", yc));
+    var fc = chip("f-field-all", "", "すべて", null, !f.fields.length, "sm");
+    fieldsOf(f.subjects).forEach(function (x) {
+      fc += chip("f-field", x, x, base.filter(function (q) { return q.field === x; }).length + "問", f.fields.indexOf(x) >= 0, "sm wrap");
+    });
+    h += field("分野", rail("field", fc));
+    h += '</div><div class="col">';
+    var nRev = Q.filter(function (q) { return matchBase(q, f) && inReview(q.id); }).length;
+    var nChk = Q.filter(function (q) { return matchBase(q, f) && q.confidence === "要確認"; }).length;
+    var nAll = Q.filter(function (q) { return matchBase(q, f); }).length;
+    h += field("対象", seg("f-target", [{ v: "all", t: "すべて", n: nAll + "問" }, { v: "review", t: "復習", n: nRev + "問" }, { v: "check", t: "要確認", n: nChk + "問" }], f.target));
+    h += field("順番", seg("f-order", [{ v: "unanswered", t: "未解答から" }, { v: "number", t: "番号順" }, { v: "random", t: "ランダム" }], f.order));
+    h += field("出題数", seg("f-count", COUNT_OPTS.map(function (n) { return { v: n, t: n ? n + "問" : "全部" }; }), f.count));
+    var ids = filterIds(f);
+    h += '<button type="button" class="btn primary block big" data-act="start-solve"' + (ids.length ? "" : " disabled") + ">" + SVG.play + "開始（" + ids.length + "問）</button>";
+    if (f.target === "review" && nRev) {
+      var list = orderQs(Q.filter(function (q) { return matchFilter(q, f); }), "number");
+      h += '<h3 class="sec-title">復習リスト</h3><div class="list">';
+      list.forEach(function (q) {
+        var p = progress[q.id];
+        h += '<button type="button" class="row" data-act="review-one" data-id="' + esc(q.id) + '"><div class="grow"><div class="row-title">' + esc(qLabel(q)) + '</div><div class="row-meta">' + esc(q.intent || q.field) + '</div><div class="tags">' +
+          (p.lastResult === "wrong" ? '<span class="tag ng">間違い</span>' : "") + (p.unsure ? '<span class="tag warn">自信なし</span>' : "") + '<span class="tag">連続正解 ' + (p.streak || 0) + "/" + settings.reviewClearStreak + "</span></div></div>" + SVG.right + "</button>";
+      });
+      h += "</div>";
     }
-    var rv = Q.filter(function (q) { return inReview(q.id); }).length;
-    var lf = normFilter(settings.lastFilter || defaultFilter());
-    h += '<div class="section-h"><h2>解く</h2></div><div class="card padded">';
-    h += '<button type="button" class="primary" data-act="continue">' + SVG.play + "続きから解く</button>";
-    h += '<p class="note">' + esc(filterSummary(lf)) + "（未解答優先）</p>";
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="tab" data-tab="review">復習 ' + rv + "問</button></div></div>";
-
-    h += '</div><div class="col hb"><div class="section-h"><h2>本番モード</h2></div>';
-    h += examSetsHtml(true);
-
-    h += '</div><div class="col hc"><div class="section-h"><h2>収録データ</h2></div><div class="card">';
-    SUBJ_ORDER.forEach(function (s) {
-      var list = subjQs(s), meta = DATA.subjects[s] || {};
-      var full = list.filter(function (q) { return q.choicesComplete; }).length;
-      var d;
-      if (!list.length) d = '<span class="chip gray">未収録</span>';
-      else if (full === list.length) d = list.length + "問（" + yearsOf([s])[0] + "–" + yearsOf([s]).slice(-1)[0] + "年）すべて4肢あり。";
-      else d = list.length + "問のうち4肢ありは" + full + "問。残り" + (list.length - full) + "問は選択肢の一部だけ収録（自分で判定して解く）。";
-      h += '<div class="row"><div class="grow"><div class="row-title">' + esc(meta.fullLabel || s) + '</div><div class="row-meta">' + d + "</div></div></div>";
-    });
     h += "</div></div></div>";
     el.innerHTML = h;
   }
 
   // ===================================================================
-  // 描画：解く
+  // 描画：ホーム
   // ===================================================================
-  function renderSolve() {
-    var el = document.getElementById("page-solve");
-    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "問題データを読み込み中") + "</div>"; return; }
-    var s = sess.solve;
-    if (s && s.finished) { el.innerHTML = renderFinished("solve", s); return; }
-    if (s && s.cur) { el.innerHTML = renderQuestion("solve", s); return; }
-    if (!filt) filt = normFilter(settings.lastFilter || defaultFilter());
-    var f = filt;
-    var h = '<div class="card padded">';
-    h += '<div class="field-label">科目</div><div class="tgls">';
-    SUBJ_ORDER.forEach(function (sj) {
-      var has = subjQs(sj).length > 0;
-      h += '<button type="button" class="tgl' + (f.subjects.indexOf(sj) >= 0 ? " on" : "") + '" data-act="f-subj" data-v="' + sj + '"' + (has ? "" : " disabled") + ">" + esc(SUBJ_DISP[sj]) + (has ? "" : "（未収録）") + "</button>";
-    });
-    h += "</div>";
-    var ys = yearsOf(f.subjects);
-    h += '<div class="field-label"><span>年度（複数可）</span><button type="button" class="lnk" data-act="f-year-all">' + (f.years.length ? "すべてに戻す" : "すべて") + "</button></div><div class=\"tgls\">";
-    ys.forEach(function (y) {
-      h += '<button type="button" class="tgl mini' + (f.years.indexOf(y) >= 0 ? " on" : "") + '" data-act="f-year" data-v="' + y + '">' + y + "</button>";
-    });
-    h += "</div>";
-    var fs = fieldsOf(f.subjects);
-    h += '<div class="field-label"><span>分野（複数可・未選択はすべて）</span>' + (f.fields.length ? '<button type="button" class="lnk" data-act="f-field-clear">解除</button>' : "") + '</div><div class="tgls">';
-    fs.forEach(function (x) {
-      h += '<button type="button" class="tgl mini' + (f.fields.indexOf(x) >= 0 ? " on" : "") + '" data-act="f-field" data-v="' + esc(x) + '">' + esc(x) + "</button>";
-    });
-    h += "</div>";
-    h += '<div class="field-label">出し方</div><div class="tgls">';
-    h += '<button type="button" class="tgl mini' + (f.unansweredFirst ? " on" : "") + '" data-act="f-opt" data-v="unansweredFirst">未解答優先</button>';
-    h += '<button type="button" class="tgl mini' + (f.random ? " on" : "") + '" data-act="f-opt" data-v="random">ランダム順</button>';
-    h += '<button type="button" class="tgl mini' + (f.onlyCheck ? " on" : "") + '" data-act="f-opt" data-v="onlyCheck">要確認だけ</button>';
-    h += "</div>";
-    var list = Q.filter(function (q) { return matchFilter(q, f); });
-    var un = list.filter(function (q) { return !(progress[q.id] && progress[q.id].attempts); }).length;
-    h += '<div class="btn-row" style="margin-top:16px"><button type="button" class="primary" data-act="start-solve"' + (list.length ? "" : " disabled") + ">" + SVG.play + "この条件で解く（" + list.length + "問）</button></div>";
-    h += '<p class="note">未解答 ' + un + "問。年度・番号順" + (f.random ? "をランダムに" : "") + (f.unansweredFirst ? "、未解答→前回不正解→その他の順" : "") + "。</p>";
-    h += "</div>";
-    el.innerHTML = h;
-  }
-
-  // ===================================================================
-  // 描画：復習
-  // ===================================================================
-  function renderReview() {
-    var el = document.getElementById("page-review");
-    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "問題データを読み込み中") + "</div>"; return; }
-    var s = sess.review;
-    if (s && s.finished) { el.innerHTML = renderFinished("review", s); return; }
-    if (s && s.cur) { el.innerHTML = renderQuestion("review", s); return; }
-    var list = orderQs(Q.filter(function (q) { return inReview(q.id); }), false, false);
-    var nWrong = list.filter(function (q) { return progress[q.id].lastResult === "wrong"; }).length;
-    var nUnsure = list.length - nWrong;
-    var h = '<div class="card padded"><div class="kpis"><div class="kpi"><div class="v">' + list.length + '<small>問</small></div><div class="l">復習リスト</div></div><div class="kpi"><div class="v">' + nWrong + '<small>問</small></div><div class="l">間違えた</div></div><div class="kpi"><div class="v">' + nUnsure + '<small>問</small></div><div class="l">自信なし</div></div></div>';
-    h += '<p class="note">間違えた問題と、正解でも「自信なし」を付けた問題が入る。自信ありで連続 ' + settings.reviewClearStreak + " 回正解するとリストから外れる（設定で変更）。</p>";
-    h += '<div class="btn-row"><button type="button" class="primary" data-act="start-review" data-mode="order"' + (list.length ? "" : " disabled") + ">" + SVG.redo + "復習を始める</button>" +
-      '<button type="button" class="secondary" data-act="start-review" data-mode="random"' + (list.length ? "" : " disabled") + ">ランダム順</button></div></div>";
-    if (!list.length) {
-      h += '<div class="card"><div class="empty">復習する問題はまだない。解く タブで問題を解くと、間違えた問題と自信なしの問題がここに集まる。</div></div>';
-    } else {
-      h += '<div class="section-h"><h2>リスト</h2><span class="sub">タップでその問題から</span></div><div class="card">';
-      list.forEach(function (q) {
-        var p = progress[q.id];
-        var chips = (p.lastResult === "wrong" ? '<span class="chip danger">間違い</span>' : "") + (p.unsure ? '<span class="chip warn">自信なし</span>' : "") +
-          '<span class="chip gray">連続正解 ' + (p.streak || 0) + "/" + settings.reviewClearStreak + "</span>" + (q.choicesComplete ? "" : '<span class="chip gray">肢の一部のみ収録</span>');
-        h += '<button type="button" class="row" data-act="review-one" data-id="' + esc(q.id) + '"><div class="grow"><div class="row-title">' + esc(qLabel(q)) + '</div><div class="row-meta">' + esc(q.intent || q.field) + '</div><div class="chips">' + chips + "</div></div></button>";
-      });
-      h += "</div>";
+  function renderHome() {
+    var el = document.getElementById("page-home");
+    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "読み込み中") + "</div>"; return; }
+    var h = '<div class="home-grid"><div>';
+    if (examSession) {
+      var S = examSetOf(sessionSetKey(examSession));
+      h += '<div class="card resume"><div class="card-head"><span class="t">本番 ' + esc(S.short) + '</span><span class="s" id="homeRemain">残り ' + mmss(examSession.endsAt - Date.now()) + '</span></div>' + pbar(pct(Object.keys(examSession.answers).length, examSession.qids.length)) +
+        '<div class="btn-row"><button type="button" class="btn primary" data-act="tab" data-tab="exam">' + SVG.play + "再開</button></div></div>";
     }
+    var rv = Q.filter(function (q) { return inReview(q.id); }).length;
+    h += '<div class="home-actions">';
+    if (run && run.cur && !run.finished) {
+      h += '<button type="button" class="btn primary block big" data-act="run-resume">' + SVG.play + "続きから（" + (run.idx + 1) + " / " + run.queue.length + "）</button>";
+    } else {
+      var lf = normFilter(settings.lastFilter);
+      h += '<button type="button" class="btn primary block big" data-act="continue">' + SVG.play + "練習を始める</button>";
+      h += '<div class="big-sub" style="margin:0">' + esc(filterSummary(lf)) + "</div>";
+    }
+    h += '<button type="button" class="btn block" data-act="start-review"' + (rv ? "" : " disabled") + ">" + SVG.redo + "復習 " + rv + "問</button>";
+    h += "</div></div><div>";
+    var tried = 0, now = 0;
+    Q.forEach(function (q) { var p = progress[q.id]; if (p && p.attempts) { tried++; if (p.lastResult === "correct") now++; } });
+    h += '<div class="card"><div class="card-head"><span class="t">進み具合</span><span class="s">' + Q.length + "問</span></div>";
+    h += '<div class="lbar"><span class="tried" style="width:' + pct(tried, Q.length) + '%"></span><span class="done" style="width:' + pct(now, Q.length) + '%"></span></div>';
+    h += '<div class="lgd"><span><i class="c"></i>正解 <b>' + now + '</b></span><span><i class="a"></i>解いた <b>' + tried + '</b></span><span><i></i>まだ <b>' + (Q.length - tried) + "</b></span></div></div>";
+    h += "</div></div>";
     el.innerHTML = h;
-  }
-  function startReview(mode, firstId) {
-    var list = orderQs(Q.filter(function (q) { return inReview(q.id); }), mode === "random", false).map(function (q) { return q.id; });
-    if (firstId) { list = list.filter(function (x) { return x !== firstId; }); list.unshift(firstId); }
-    startSession("review", list, "復習リスト " + list.length + "問");
-    render();
-    window.scrollTo(0, 0);
   }
 
   // ===================================================================
@@ -1269,108 +1003,52 @@ details.cx.is-miss { background: var(--danger-soft); }
   // ===================================================================
   function subjStats(s) {
     var list = subjQs(s), meta = DATA.subjects[s] || {};
-    var att = 0, now = 0, chk = 0, chkOpen = 0;
-    var byYear = {};
+    var att = 0, now = 0, byYear = {};
     list.forEach(function (q) {
       var p = progress[q.id];
       if (!byYear[q.year]) byYear[q.year] = { n: 0, c: 0 };
       byYear[q.year].n++;
       if (p && p.attempts) att++;
       if (p && p.lastResult === "correct") { now++; byYear[q.year].c++; }
-      if (q.confidence === "要確認") { chk++; if (!(p && p.lastResult === "correct")) chkOpen++; }
     });
     var official = meta.officialCount || 0;
     var est = list.length ? Math.round(now / list.length * official) : 0;
-    var estAtt = att ? Math.round(now / att * official) : 0;
-    return { list: list, meta: meta, att: att, now: now, chk: chk, chkOpen: chkOpen, byYear: byYear, official: official, est: est, estAtt: estAtt, cutoff: cutoffOf(s) };
+    return { list: list, meta: meta, att: att, now: now, byYear: byYear, official: official, est: est, cutoff: cutoffOf(s) };
   }
   function renderStats() {
     var el = document.getElementById("page-stats");
-    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "問題データを読み込み中") + "</div>"; return; }
-    var h = '<div class="notice warn">' + esc(cutoffLabel()) + "</div>";
-    h += '<p class="note" style="margin:-4px 0 12px">目安点 ＝ 収録問題のうち「いま正解している問題数」の割合 × 本番の出題数。同じ問題を何度正解しても1問1点。足切りまでの距離はこの目安点で出す。</p>';
-    var totEst = 0, totOff = 0, totChk = 0, totChkOpen = 0, missing = [];
-    h += '<div class="section-h"><h2>科目別</h2><span class="sub">年度欄は「いま正解」数</span></div><div class="subj-grid">';
+    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "読み込み中") + "</div>"; return; }
+    var h = '<h2 class="view-title">成績</h2>';
+    var totEst = 0, totOff = 0, missing = [];
+    h += '<div class="subj-grid">';
     SUBJ_ORDER.forEach(function (s) {
       var st = subjStats(s);
-      var label = st.meta.fullLabel || s;
-      if (!st.list.length) {
-        missing.push(SUBJ_DISP[s]);
-        h += '<div class="card padded"><div class="subj-h"><span class="n">' + esc(label) + '</span><span class="chip gray">未収録</span></div><p class="note">データが無いので正答率・目安点は出さない。本番 ' + st.official + "問・基準 " + st.cutoff + "点（仮）。</p></div>";
-        return;
-      }
-      totEst += st.est; totOff += st.official; totChk += st.chk; totChkOpen += st.chkOpen;
+      if (!st.list.length) { missing.push(SUBJ_DISP[s]); return; }
+      totEst += st.est; totOff += st.official;
       var dist = Math.max(0, st.cutoff - st.est);
-      h += '<div class="card padded"><div class="subj-h"><span class="n">' + esc(label) + '</span><span class="s">収録 ' + st.list.length + "問</span></div>";
-      h += '<div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">' + (st.att ? pct(st.now, st.att) : 0) + '<small>%</small></div><div class="l">正答率（直近）</div></div>' +
-        '<div class="kpi"><div class="v">' + st.att + '<small>/' + st.list.length + '</small></div><div class="l">解いた</div></div>' +
-        '<div class="kpi"><div class="v">' + st.now + '<small>問</small></div><div class="l">いま正解</div></div></div>';
-      h += '<div class="scorebar"><div class="bar"><i style="width:' + pct(st.est, st.official) + '%"></i></div><span class="mark" style="left:calc(' + pct(st.cutoff, st.official) + '% - 1px)"></span></div>';
-      h += '<div class="status-line"><span>目安点</span><span>' + st.est + " / " + st.official + "点</span></div>";
-      h += '<div class="status-line"><span>足切り（' + st.cutoff + "点・仮）まで</span><span class=\"dist" + (dist ? "" : " reach") + '">' + (dist ? "あと " + dist + "点" : "到達") + "</span></div>";
-      h += '<div class="status-line"><span>参考：解いた問題の正答率で換算</span><span>' + (st.att ? st.estAtt + " / " + st.official + "点" : "—") + "</span></div>";
-      h += '<div class="status-line"><span>要確認の問題</span><span>' + st.chk + "問</span></div>";
+      h += '<div class="card"><div class="card-head"><span class="t">' + esc(st.meta.fullLabel || s) + '</span><span class="s">' + st.list.length + "問</span></div>";
+      h += '<div class="stats3"><div class="stat"><div class="num">' + (st.att ? pct(st.now, st.att) : 0) + '<small>%</small></div><div class="lbl">正答率</div></div>' +
+        '<div class="stat"><div class="num">' + st.att + '</div><div class="lbl">解いた</div></div>' +
+        '<div class="stat"><div class="num">' + st.now + '</div><div class="lbl">いま正解</div></div></div>';
+      h += '<div class="scorebar"><div class="lbar"><span class="done" style="width:' + pct(st.est, st.official) + '%"></span></div><span class="mark" style="left:calc(' + pct(st.cutoff, st.official) + '% - 1px)"></span></div>';
+      h += '<div class="line"><span>目安点</span><span>' + st.est + " / " + st.official + "</span></div>";
+      h += '<div class="line"><span>基準 ' + st.cutoff + "点まで</span><span class=\"" + (dist ? "far" : "reach") + '">' + (dist ? "あと " + dist + "点" : "到達") + "</span></div>";
       h += '<div class="years">';
-      Object.keys(st.byYear).sort().forEach(function (y) {
-        var b = st.byYear[y];
-        h += "<div>" + y + "<b>" + b.c + "/" + b.n + "</b></div>";
-      });
-      h += '</div></div>';
+      Object.keys(st.byYear).sort().forEach(function (y) { var b = st.byYear[y]; h += "<div>" + y + "<b>" + b.c + "/" + b.n + "</b></div>"; });
+      h += "</div></div>";
     });
     h += "</div>";
-    // 総合
     var basicTot = cutoffOf("総得点");
-    h += '<div class="cols"><div class="col"><div class="section-h"><h2>総合の目安</h2></div><div class="card padded">';
-    h += '<div class="status-line"><span>収録科目の目安点</span><span>' + totEst + " / " + totOff + "点</span></div>";
-    h += '<div class="status-line"><span>総得点の基準（仮）</span><span>' + basicTot + " / " + TOTAL_MAX + "点</span></div>";
-    h += '<div class="status-line"><span>総得点の判定</span><span>' + (missing.length ? "判定できない" : (totEst >= basicTot ? "到達" : "あと " + (basicTot - totEst) + "点")) + "</span></div>";
-    if (missing.length) h += '<p class="note">' + esc(missing.join("・")) + "は未収録のため、総得点 " + basicTot + "点との比較はできない。収録科目（" + totOff + "点分）の目安だけ出している。</p>";
-    h += "</div>";
-    // 要確認
-    h += '<div class="section-h"><h2>要確認の問題</h2></div><div class="card padded">';
-    h += '<div class="status-line"><span>確度が「要確認」の収録問題</span><span>' + totChk + "問</span></div>";
-    h += '<div class="status-line"><span>うち、いま正解していない</span><span>' + totChkOpen + "問</span></div>";
-    h += '<p class="note" style="color:var(--warn)">要確認は解説の根拠が弱い問題。公式資料で確かめること。</p>';
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="solve-check">要確認の問題を解く</button></div></div>';
-    // カレンダー
-    h += '</div><div class="col"><div class="section-h"><h2>ノルマの記録</h2></div><div class="card padded">' + renderCalendar() + "</div></div></div>";
+    var chk = Q.filter(function (q) { return q.confidence === "要確認"; });
+    var chkOpen = chk.filter(function (q) { return !(progress[q.id] && progress[q.id].lastResult === "correct"); }).length;
+    h += '<div class="cols"><div class="col"><div class="card"><div class="card-head"><span class="t">総合</span><span class="s">' + (settings.cutoffMode === "manual" ? "基準: 手入力" : "基準: 基本水準（仮）") + "</span></div>";
+    h += '<div class="line"><span>目安点（収録科目）</span><span>' + totEst + " / " + totOff + "</span></div>";
+    h += '<div class="line"><span>総得点の基準</span><span>' + basicTot + " / " + TOTAL_MAX + "</span></div>";
+    h += '<div class="line"><span>判定</span><span>' + (missing.length ? "未収録あり（" + esc(missing.join("・")) + "）" : (totEst >= basicTot ? "到達" : "あと " + (basicTot - totEst) + "点")) + "</span></div></div>";
+    h += '</div><div class="col"><div class="card"><div class="card-head"><span class="t">要確認の問題</span><span class="s">' + chk.length + "問</span></div>";
+    h += '<div class="line"><span>いま正解していない</span><span>' + chkOpen + "問</span></div>";
+    h += '<div class="btn-row"><button type="button" class="btn ghost" data-act="solve-check"' + (chk.length ? "" : " disabled") + ">要確認の問題を解く</button></div></div></div></div>";
     el.innerHTML = h;
-  }
-  function renderCalendar() {
-    var t = today();
-    var m = calMonth || t.slice(0, 7);
-    var y = parseInt(m.slice(0, 4), 10), mo = parseInt(m.slice(5, 7), 10);
-    var first = m + "-01";
-    var nDays = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-    var h = '<div class="cal-nav"><button type="button" data-act="cal-prev" aria-label="前の月">' + SVG.left + '</button><div class="cal-title">' + y + "年" + mo + '月</div><button type="button" data-act="cal-next" aria-label="次の月">' + SVG.right + "</button></div>";
-    h += '<div class="cal-grid">';
-    "日月火水木金土".split("").forEach(function (d) { h += '<div class="cal-dow">' + d + "</div>"; });
-    var lead = dowSun0(first);
-    for (var i = 0; i < lead; i++) h += '<div class="cal-day blank"></div>';
-    var sel = calSel || t;
-    var monthAns = 0, monthHit = 0;
-    for (var d = 1; d <= nDays; d++) {
-      var ds = m + "-" + (d < 10 ? "0" : "") + d;
-      var r = daily[ds];
-      var cls = "cal-day";
-      if (ds === t) cls += " today";
-      if (ds === sel) cls += " selected";
-      if (ds === settings.examDate) cls += " exam";
-      var cnt = "";
-      if (r && r.answered) {
-        monthAns += r.answered;
-        if (r.quota && r.answered >= r.quota) { cls += " hit"; monthHit++; } else cls += " part";
-        cnt = r.answered + "問";
-      }
-      h += '<button type="button" class="' + cls + '" data-act="cal-day" data-d="' + ds + '"><span class="cal-num">' + d + '</span><span class="cal-cnt">' + cnt + "</span></button>";
-    }
-    h += "</div>";
-    h += '<div class="legend"><span><i style="background:var(--ok)"></i>ノルマ達成</span><span><i style="background:var(--accent)"></i>未達</span><span><i style="box-shadow:inset 0 0 0 2px var(--warn)"></i>試験日（' + (settings.examDateProvisional ? "仮" : "設定") + "）</span></div>";
-    var r2 = daily[sel];
-    h += '<div class="status-line" style="margin-top:8px"><span>' + esc(jpDate(sel)) + "</span><span>" +
-      (r2 && r2.answered ? "解答 " + r2.answered + "問（正解 " + r2.correct + "）" + (r2.quota ? "／ノルマ " + r2.quota + "問 " + (r2.answered >= r2.quota ? "達成" : "未達") : "") : "記録なし") + "</span></div>";
-    h += '<div class="status-line"><span>この月の合計</span><span>' + monthAns + "問・達成 " + monthHit + "日</span></div>";
-    return h;
   }
 
   // ===================================================================
@@ -1397,43 +1075,21 @@ details.cx.is-miss { background: var(--danger-soft); }
       return S.parts.every(function (pt) { return examPool(pt.subject).filter(function (q) { return q.year === y; }).length >= pt.count; });
     });
   }
-  function examMissing(key) {
-    return setSubjects(examSetOf(key)).filter(function (x) { return !subjQs(x).length; });
-  }
   function examAvailable(key) {
     var S = examSetOf(key);
     return S.parts.every(function (pt) { return examPool(pt.subject).length >= pt.count; });
-  }
-  function examUnavailReason(key) {
-    var S = examSetOf(key), miss = examMissing(key);
-    var r = miss.length ? miss.map(function (x) { return SUBJ_DISP[x]; }).join("・") + "が未収録のため不可。" : "4肢そろいの問題が足りないため不可。";
-    if (S.fallback) {
-      var fbOk = S.parts.some(function (pt) { return examPool(pt.subject).length >= pt.count; });
-      if (fbOk) r += S.fallback;
-    }
-    return r;
-  }
-  function examTimeText(S) {
-    return S.prorated ? S.min + "分（按分・目安）" : S.min + "分（公式の時間）";
-  }
-  function examPickText(S) {
-    if (S.parts.length > 1) {
-      return "1年分そのまま（その年の" + S.parts.map(function (pt) { return SUBJ_DISP[pt.subject] + pt.count; }).join("＋") + "）、または複数年から科目ごとにランダムに選んで合わせて" + setCount(S) + "問。";
-    }
-    return "1年分そのまま、または複数年からランダム" + setCount(S) + "問。";
   }
   function chooseExamSet(key) {
     if (!EXAM_SETS[key]) return;
     examSetup.set = key;
     var ys = examYears(key);
     if (!ys.length) ys = yearsOf(setSubjects(EXAM_SETS[key]));
-    if (ys.length && ys.indexOf(examSetup.year) < 0) examSetup.year = ys[ys.length - 1];
-    if (ys.length && !examSetup.yearTouched) examSetup.year = ys[ys.length - 1];
+    if (ys.length && (ys.indexOf(examSetup.year) < 0 || !examSetup.yearTouched)) examSetup.year = ys[ys.length - 1];
     examSetup.years = examSetup.years.filter(function (y) { return ys.indexOf(y) >= 0; });
   }
   function startExam() {
     var key = examSetup.set, S = examSetOf(key);
-    if (!examAvailable(key)) { toast("このセットはまだ選べない"); return; }
+    if (!examAvailable(key)) { toast("このセットは選べない"); return; }
     var picked = [], short = false;
     S.parts.forEach(function (pt) {
       var pool = examPool(pt.subject), sel;
@@ -1448,7 +1104,6 @@ details.cx.is-miss { background: var(--danger-soft); }
       picked = picked.concat(sel.slice(0, pt.count));
     });
     if (short) { toast(setCount(S) + "問そろわない"); return; }
-    // 本番の冊子と同じく科目順、その中で年度・問題番号順
     picked.sort(function (a, b) {
       return SUBJ_ORDER.indexOf(a.subject) - SUBJ_ORDER.indexOf(b.subject) || a.year - b.year || a.number - b.number;
     });
@@ -1459,7 +1114,7 @@ details.cx.is-miss { background: var(--danger-soft); }
       setKey: key,
       subject: S.parts[0].subject,
       subjects: setSubjects(S),
-      label: examSetup.mode === "year" ? subjLabel + " " + examSetup.year + "年（1年分）" : subjLabel + " 複数年ランダム（" + (examSetup.years.length ? examSetup.years.slice().sort().join(",") : "全年度") + "）",
+      label: examSetup.mode === "year" ? subjLabel + " " + examSetup.year + "年" : subjLabel + " ランダム（" + (examSetup.years.length ? examSetup.years.slice().sort().join("・") : "全年度") + "）",
       qids: picked.map(function (q) { return q.id; }),
       answers: {},
       unsure: {},
@@ -1476,7 +1131,7 @@ details.cx.is-miss { background: var(--danger-soft); }
   function finishExam(timeUp) {
     if (!examSession) return;
     var es = examSession, items = [], score = 0, answered = 0, corr = 0;
-    es.qids.forEach(function (id) {
+    es.qids.forEach(function (id, i) {
       var q = QMAP[id]; if (!q) return;
       var a = es.answers[id];
       var ok = a != null && isCorrectChoice(q, a);
@@ -1512,7 +1167,8 @@ details.cx.is-miss { background: var(--danger-soft); }
     if (rem <= 0) { finishExam(true); return; }
     var el = document.getElementById("examRemain");
     if (el) { el.textContent = mmss(rem); el.classList.toggle("low", rem < 5 * 60000); }
-    updateHeader();
+    var hs = document.getElementById("homeRemain");
+    if (hs) hs.textContent = "残り " + mmss(rem);
   }
   function ensureExamTimer() {
     if (examSession && !examTimer) examTimer = setInterval(tickExam, 1000);
@@ -1520,45 +1176,28 @@ details.cx.is-miss { background: var(--danger-soft); }
   }
   function renderExam() {
     var el = document.getElementById("page-exam");
-    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "問題データを読み込み中") + "</div>"; return; }
+    if (!DATA) { el.innerHTML = '<div class="empty">' + esc(dataError || "読み込み中") + "</div>"; return; }
     if (examSession) { el.innerHTML = renderExamRun(); return; }
     if (examResult) { el.innerHTML = renderExamResult(); return; }
-    // 入口
-    var h = '<div class="notice">本番モードは時間を計って通しで解く。解答中は正誤を出さず、終了後にまとめて採点する。途中終了もできる。</div>';
-    if (!examAvailable(examSetup.set)) chooseExamSet(EXAM_SET_ORDER.filter(examAvailable)[0] || "keikaku");
+    var avail = EXAM_SET_ORDER.filter(examAvailable);
+    if (!avail.length) { el.innerHTML = '<h2 class="view-title">本番</h2><div class="empty">選べるセットがない</div>'; return; }
+    if (avail.indexOf(examSetup.set) < 0) chooseExamSet(avail[0]);
     var S = examSetOf(examSetup.set);
-    h += '<div class="cols"><div class="col"><div class="section-h"><h2>いまできるセット</h2></div><div class="card padded">';
-    h += '<div class="field-label">セット</div><div class="tgls">';
-    EXAM_SET_ORDER.forEach(function (k) {
-      if (!examAvailable(k)) return;
-      h += '<button type="button" class="tgl' + (examSetup.set === k ? " on" : "") + '" data-act="ex-set" data-v="' + k + '">' + esc(EXAM_SETS[k].name) + "</button>";
-    });
-    h += "</div>";
-    h += '<p class="note">' + (S.prorated ? S.min + "分は按分した目安。" : S.min + "分は公式の合算時間（按分ではない）。") + esc(S.official) + "</p>";
-    h += '<div class="field-label">年度の選び方</div><div class="seg"><button type="button" class="' + (examSetup.mode === "year" ? "on" : "") + '" data-act="ex-mode" data-v="year">1年分そのまま</button><button type="button" class="' + (examSetup.mode === "mix" ? "on" : "") + '" data-act="ex-mode" data-v="mix">複数年からランダム</button></div>';
-    var ys = examYears(examSetup.set);
+    var h = '<h2 class="view-title">本番</h2><div class="setup-wide">';
+    var sc = "";
+    avail.forEach(function (k) { var X = EXAM_SETS[k]; sc += chip("ex-set", k, X.short, setCount(X) + "問・" + X.min + "分", examSetup.set === k, "wrap"); });
+    h += field("セット", rail("exset", sc));
+    h += field("出題", seg("ex-mode", [{ v: "year", t: "1年分" }, { v: "mix", t: "ランダム" }], examSetup.mode));
+    var yc = "";
     if (examSetup.mode === "year") {
-      h += '<div class="field-label">年度</div><div class="tgls">';
-      ys.forEach(function (y) { h += '<button type="button" class="tgl mini' + (examSetup.year === y ? " on" : "") + '" data-act="ex-year" data-v="' + y + '">' + y + "</button>"; });
-      h += "</div>";
-      if (S.parts.length > 1) h += '<p class="note">その年の' + S.parts.map(function (pt) { return SUBJ_DISP[pt.subject] + pt.count + "問"; }).join("＋") + "。</p>";
+      examYears(examSetup.set).slice().reverse().forEach(function (y) { yc += chip("ex-year", y, String(y), null, examSetup.year === y, "sm"); });
     } else {
-      h += '<div class="field-label"><span>混ぜる年度（未選択はすべて）</span></div><div class="tgls">';
-      yearsOf(setSubjects(S)).forEach(function (y) { h += '<button type="button" class="tgl mini' + (examSetup.years.indexOf(y) >= 0 ? " on" : "") + '" data-act="ex-years" data-v="' + y + '">' + y + "</button>"; });
-      h += "</div>";
-      h += '<p class="note">' + (S.parts.length > 1
-        ? "科目ごとにランダムに選び（" + S.parts.map(function (pt) { return SUBJ_DISP[pt.subject] + pt.count + "問"; }).join("・") + "）、科目・年度・問題番号順に並べる。"
-        : "ランダムに" + setCount(S) + "問選び、年度・問題番号順に並べる。") + "</p>";
+      yc += chip("ex-years-all", "", "全年度", null, !examSetup.years.length, "sm");
+      yearsOf(setSubjects(S)).slice().reverse().forEach(function (y) { yc += chip("ex-years", y, String(y), null, examSetup.years.indexOf(y) >= 0, "sm"); });
     }
-    h += '<div class="btn-row"><button type="button" class="primary" data-act="ex-start">' + SVG.timer + "開始する（" + setCount(S) + "問・" + S.min + "分）</button></div>";
-    var basics = S.parts.map(function (pt) { return BASIC_CUTOFF[pt.subject]; });
-    var sameBasic = basics.every(function (b) { return b === basics[0]; });
-    h += '<p class="note">' + (S.parts.length > 1
-      ? "結果は" + S.parts.map(function (pt) { return SUBJ_DISP[pt.subject]; }).join("と") + "それぞれの点数と、基本水準（" + (sameBasic ? "各" + basics[0] + "点" : S.parts.map(function (pt) { return SUBJ_DISP[pt.subject] + BASIC_CUTOFF[pt.subject] + "点"; }).join("・")) + "）に届いたか。合計" + setCount(S) + "点も出す。"
-      : "結果は" + esc(SUBJ_DISP[S.parts[0].subject]) + "の点数と、基本水準（" + BASIC_CUTOFF[S.parts[0].subject] + "点）に届いたか。") + "記録は通常の進捗と今日のノルマにも足す。</p></div>";
-    h += '</div><div class="col"><div class="section-h"><h2>まだ選べないセット</h2></div>';
-    h += examSetsHtml(false);
-    h += '<p class="note">出題数・時間は建築技術教育普及センターの公式（令和8年まで同じ型）。令和9年の日程・基準は未発表。</p></div></div>';
+    h += field("年度", rail("exyear-" + examSetup.mode, yc));
+    h += '<button type="button" class="btn primary block big" data-act="ex-start">' + SVG.timer + "開始（" + setCount(S) + "問・" + S.min + "分）</button>";
+    h += "</div>";
     el.innerHTML = h;
   }
   function renderExamRun() {
@@ -1566,150 +1205,120 @@ details.cx.is-miss { background: var(--danger-soft); }
     var q = QMAP[es.qids[es.idx]];
     var rem = es.endsAt - Date.now();
     var nAns = Object.keys(es.answers).length;
-    var h = '<div class="exam-bar"><span class="timer' + (rem < 300000 ? " low" : "") + '" id="examRemain">' + mmss(rem) + '</span><div class="eb-mid">解答 ' + nAns + " / " + es.qids.length + "・" + (examSetOf(sessionSetKey(es)).prorated ? "按分" + (es.durationMin || examSetOf(sessionSetKey(es)).min) + "分（目安）" : "公式" + (es.durationMin || examSetOf(sessionSetKey(es)).min) + "分") + '</div><button type="button" class="danger-btn eb-end" data-act="ex-finish-ask">終了</button></div>';
-    h += '<div class="q-top"><span>' + (es.idx + 1) + " / " + es.qids.length + "問</span></div>";
-    h += '<div class="qlay"><div class="card padded qcard"><div class="qa">' + renderQHead(q) + '</div><div class="qb">';
+    var h = '<div class="exbar"><span class="timer' + (rem < 300000 ? " low" : "") + '" id="examRemain">' + mmss(rem) + '</span><div class="mid"><span class="cnt">' + (es.idx + 1) + " / " + es.qids.length + "　解答 " + nAns + "</span>" + pbar(pct(nAns, es.qids.length)) + '</div><button type="button" class="btn danger" data-act="ex-finish-ask">終了</button></div>';
+    h += '<div class="qlay exam"><div class="qa"><div class="card qcard">' + renderQHead(q) + '</div></div><div class="qb"><div class="choices">';
     var a = es.answers[q.id];
     q.choices.forEach(function (ch) {
-      h += '<button type="button" class="choice' + (a === ch.n ? " sel" : "") + '" data-act="ex-answer" data-n="' + ch.n + '"><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + "</span></button>";
+      h += '<button type="button" class="choice' + (a === ch.n ? " sel" : "") + '" data-act="ex-answer" data-n="' + ch.n + '" aria-pressed="' + (a === ch.n ? "true" : "false") + '"><span class="cn">' + ch.n + '</span><span class="ct">' + esc(ch.text) + "</span></button>";
     });
-    h += '<div class="btn-row"><button type="button" class="tgl' + (es.unsure[q.id] ? " on" : "") + '" data-act="ex-unsure">自信なし' + (es.unsure[q.id] ? "（付けた）" : "") + "</button></div>";
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="ex-go" data-v="' + (es.idx - 1) + '"' + (es.idx === 0 ? " disabled" : "") + ">" + SVG.left + '前へ</button><button type="button" class="primary" data-act="ex-go" data-v="' + (es.idx + 1) + '"' + (es.idx >= es.qids.length - 1 ? " disabled" : "") + ">次へ" + SVG.right + "</button></div>";
-    h += "</div></div>";
-    h += '<div class="card padded"><div class="field-label">問題一覧（塗りは解答済み）</div><div class="qgrid">';
+    h += "</div>";
+    h += '<div class="qnav"><button type="button" class="btn" data-act="ex-unsure" aria-pressed="' + (es.unsure[q.id] ? "true" : "false") + '">自信なし</button></div>';
+    h += '<div class="qnav"><button type="button" class="btn" data-act="ex-go" data-v="' + (es.idx - 1) + '"' + (es.idx === 0 ? " disabled" : "") + ">" + SVG.left + '前へ</button><button type="button" class="btn primary" data-act="ex-go" data-v="' + (es.idx + 1) + '"' + (es.idx >= es.qids.length - 1 ? " disabled" : "") + ">次へ" + SVG.right + "</button></div>";
+    h += '<div class="card" style="margin-top:16px"><div class="qgrid">';
     es.qids.forEach(function (id, i) {
-      h += '<button type="button" class="' + (es.answers[id] != null ? "done" : "") + (i === es.idx ? " cur" : "") + '" data-act="ex-go" data-v="' + i + '">' + (i + 1) + "</button>";
+      h += '<button type="button" class="' + (es.answers[id] != null ? "done" : "") + (i === es.idx ? " cur" : "") + '" data-act="ex-go" data-v="' + i + '" aria-label="' + (i + 1) + '問目">' + (i + 1) + "</button>";
     });
-    h += '</div><div class="btn-row"><button type="button" class="danger-btn" data-act="ex-finish-ask">途中で終了して採点</button></div></div></div>';
+    h += "</div></div></div></div>";
     return h;
   }
   function renderExamResult() {
     var r = examResult;
     var parts = r.parts && r.parts.length ? r.parts : [{ subject: r.subject || "計画", score: r.score, total: r.total }];
-    var h = '<div class="card padded"><div class="subj-h"><span class="n">結果</span><span class="s">' + esc(r.label) + "</span></div>";
-    h += '<div class="big-score" style="margin-top:10px">' + r.score + "<small> / " + r.total + "点</small></div>";
-    h += '<p class="note" style="text-align:center">' + (parts.length > 1 ? "合計（" + parts.map(function (pt) { return esc(SUBJ_DISP[pt.subject]); }).join("＋") + "）" : esc(SUBJ_DISP[parts[0].subject]) + "の点数") + "</p>";
+    var h = '<h2 class="view-title">結果</h2><div class="cols"><div class="col"><div class="card"><div class="big-score">' + r.score + "<small> / " + r.total + "</small></div>";
+    h += '<div class="big-sub">' + esc(r.label) + "</div>";
     parts.forEach(function (pt) {
-      var basic = BASIC_CUTOFF[pt.subject], cur = cutoffOf(pt.subject), ok = pt.score >= basic;
-      h += '<div class="result-banner ' + (ok ? "ok" : "ng") + '" data-subj="' + esc(pt.subject) + '">' + (ok ? SVG.ok : SVG.ng) + "<div><div>" + (parts.length > 1 ? esc(SUBJ_DISP[pt.subject]) + " " + pt.score + " / " + pt.total + "点：" : "") + "基本水準（" + basic + "点）" + (ok ? "に到達" : "に未達（あと " + (basic - pt.score) + "点）") + '</div></div></div>';
-      if (cur !== basic) h += '<p class="note">' + esc(SUBJ_DISP[pt.subject]) + "の手入力の基準 " + cur + "点: " + (pt.score >= cur ? "到達" : "あと " + (cur - pt.score) + "点") + "</p>";
+      var basic = cutoffOf(pt.subject), ok = pt.score >= basic;
+      h += '<div class="rb ' + (ok ? "ok" : "ng") + '" data-subj="' + esc(pt.subject) + '">' + (ok ? SVG.ok : SVG.ng) + "<span>" + esc(SUBJ_DISP[pt.subject]) + " " + pt.score + " / " + pt.total + '　<span class="sub">' + (ok ? "基準 " + basic + "点 到達" : "基準 " + basic + "点まで あと " + (basic - pt.score)) + "</span></span></div>";
     });
-    h += '<div class="status-line" style="margin-top:8px"><span>解答した問題</span><span>' + r.answered + " / " + r.total + "問</span></div>";
-    h += '<div class="status-line"><span>使った時間</span><span>' + mmss(r.usedMs) + " / " + (r.durationMin || 60) + ":00" + (r.timeUp ? "（時間切れ）" : "") + "</span></div>";
-    h += '<p class="note">解答した問題は通常の進捗と今日のノルマに足した。未解答は記録していない。</p>';
-    h += '<div class="qgrid">';
+    h += '<div class="stats3"><div class="stat"><div class="num">' + pct(r.score, r.total) + '<small>%</small></div><div class="lbl">正答率</div></div><div class="stat"><div class="num">' + r.answered + '<small>/' + r.total + '</small></div><div class="lbl">解答</div></div><div class="stat"><div class="num">' + mmss(r.usedMs) + '</div><div class="lbl">' + (r.timeUp ? "時間切れ" : "時間") + "</div></div></div>";
+    var wrong = [];
+    r.items.forEach(function (it, i) { if (!it.ok) wrong.push({ id: it.id, ok: false, a: it.a, i: i }); });
+    if (wrong.length) h += '<div class="btn-row"><button type="button" class="btn primary big" data-act="ex-retry">' + SVG.redo + "間違えた問題を解き直す（" + wrong.length + "問）</button></div>";
+    h += '<div class="btn-row"><button type="button" class="btn ghost" data-act="ex-new">もう一度</button></div></div>';
+    h += '<div class="card"><div class="qgrid">';
     r.items.forEach(function (it, i) {
-      h += '<button type="button" class="' + (it.ok ? "ok" : (it.a == null ? "" : "ng")) + '" data-act="ex-res-q" data-i="' + i + '">' + (i + 1) + "</button>";
+      h += '<button type="button" class="' + (it.ok ? "ok" : (it.a == null ? "" : "ng")) + '" data-act="ex-res-q" data-v="' + i + '" aria-label="' + (i + 1) + '問目">' + (i + 1) + "</button>";
     });
+    h += '</div></div></div><div class="col">';
+    if (wrong.length) h += '<h3 class="sec-title first">間違えた問題</h3>' + resultRows(wrong, "ex-res-q");
     h += "</div></div>";
-    h += '<div class="section-h"><h2>問題ごと</h2><span class="sub">タップで解説</span></div><div class="card">';
-    r.items.forEach(function (it, i) {
-      var q = QMAP[it.id];
-      h += '<button type="button" class="row" data-act="ex-res-q" data-i="' + i + '"><div class="grow"><div class="row-title">' + (i + 1) + ". " + esc(qLabel(q)) + '</div><div class="row-meta">' + esc(q.intent || q.field) + '</div><div class="chips">' +
-        (it.ok ? '<span class="chip ok">正解</span>' : (it.a == null ? '<span class="chip gray">未解答</span>' : '<span class="chip danger">不正解</span>')) +
-        (it.a != null ? '<span class="chip gray">解答 肢' + it.a + "</span>" : "") + '<span class="chip gray">' + esc(q.answerNote) + "</span>" + (q.confidence === "要確認" ? '<span class="chip warn">要確認</span>' : "") + "</div></div></button>";
-    });
-    h += "</div>";
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="ex-new">もう一度</button><button type="button" class="primary" data-act="tab" data-tab="home">ホームへ</button></div>';
     return h;
   }
-  function openExamResultQ(i) {
-    var it = examResult.items[i], q = QMAP[it.id];
+  // 解説シート（本番の結果・練習の結果から開く）
+  function openQSheet(no, id, a, ok) {
+    var q = QMAP[id];
     openDetails = {};
-    q.choices.forEach(function (ch) { if (ch.n === it.a || isCorrectChoice(q, ch.n)) openDetails[q.id + ":" + ch.n] = true; });
-    var h = sheetHead((i + 1) + ". " + qLabel(q));
-    h += renderQHead(q);
-    h += '<div class="result-banner ' + (it.ok ? "ok" : "ng") + '">' + (it.ok ? SVG.ok : SVG.ng) + "<div><div>" + (it.ok ? "正解" : (it.a == null ? "未解答" : "不正解")) + '</div></div></div>';
-    h += multiAnswerNote(q);
-    q.choices.forEach(function (ch) { h += renderChoiceDetail(q, ch, it.a); });
-    h += renderWholeExplanation(q);
+    q.choices.forEach(function (ch) { if (ch.n === a || isCorrectChoice(q, ch.n)) openDetails[q.id + ":" + ch.n] = true; });
+    var h = sheetHead(no + ". " + qLabel(q));
+    h += '<div class="card qcard">' + renderQHead(q) + "</div>";
+    h += '<div class="rb ' + (ok ? "ok" : "ng") + '">' + (ok ? SVG.ok : SVG.ng) + "<span>" + (ok ? "正解" : (a == null ? "未解答" : "不正解")) + "</span></div>";
+    if (q.answers.length > 1) h += '<div class="tags" style="margin:0 0 12px">' + multiTag(q) + "</div>";
+    h += '<div class="choices">';
+    q.choices.forEach(function (ch) { h += renderChoiceDetail(q, ch, a); });
+    h += '</div><div class="after">' + renderWholeExplanation(q) + "</div>";
     openSheet(h);
   }
 
   // ===================================================================
-  // 設定
+  // 設定（ヘッダー右の歯車）
   // ===================================================================
   function openSettings() {
-    var qi = quotaInfo();
     var h = sheetHead("設定");
-    h += "<h4>試験日</h4>";
-    h += '<input class="input" type="date" data-set="examDate" value="' + esc(settings.examDate) + '" aria-label="試験日">';
-    h += '<div class="seg" style="margin-top:8px"><button type="button" class="' + (settings.examDateProvisional ? "on" : "") + '" data-act="set-prov" data-v="1">仮（未発表）</button><button type="button" class="' + (!settings.examDateProvisional ? "on" : "") + '" data-act="set-prov" data-v="0">公式の日付</button></div>';
-    h += '<p class="note">令和9年（2027年）の試験日は公式未発表。初期値 2027-07-25（日）は仮。令和8年の学科は 2026-07-26（日）。公式が出たら直す。</p>';
-    if (qi.expired) h += '<p class="note" style="color:var(--danger);font-weight:700">試験日を過ぎている。試験日を更新してください。</p>';
-
-    h += "<h4>今日のノルマ</h4>";
-    h += '<div class="seg"><button type="button" class="' + (settings.quotaMode === "auto" ? "on" : "") + '" data-act="set-qmode" data-v="auto">未正解÷日数</button><button type="button" class="' + (settings.quotaMode === "twice" ? "on" : "") + '" data-act="set-qmode" data-v="twice">全問を2周</button><button type="button" class="' + (settings.quotaMode === "manual" ? "on" : "") + '" data-act="set-qmode" data-v="manual">手入力</button></div>';
-    if (settings.quotaMode === "manual") {
-      h += '<label class="inl" style="margin-top:8px">1日の問題数<input class="input" type="number" inputmode="numeric" min="1" max="450" data-set="dailyQuotaOverride" value="' + esc(settings.dailyQuotaOverride || "") + '"></label>';
-    }
-    h += '<p class="note">いまの値: ' + (qi.expired ? "停止中（試験日を過ぎた）" : qi.quota + "問／日。" + esc(qi.basis)) + "</p>";
-
-    h += "<h4>合格基準点</h4>";
-    h += '<div class="seg"><button type="button" class="' + (settings.cutoffMode === "basic" ? "on" : "") + '" data-act="set-cmode" data-v="basic">基本水準</button><button type="button" class="' + (settings.cutoffMode === "manual" ? "on" : "") + '" data-act="set-cmode" data-v="manual">手入力</button></div>';
-    h += '<p class="note">令和9年の合格基準点は未発表（試験後に発表）。基本水準は各科目過半（計画11・環境・設備11・法規16・構造16・施工13）＋総得点90。</p>';
+    h += field("試験日", '<input class="input" type="date" data-set="examDate" value="' + esc(settings.examDate) + '" aria-label="試験日"><div style="height:8px"></div>' +
+      seg("set-prov", [{ v: 1, t: "仮" }, { v: 0, t: "公式" }], settings.examDateProvisional ? 1 : 0));
+    var cut = seg("set-cmode", [{ v: "basic", t: "基本水準" }, { v: "manual", t: "手入力" }], settings.cutoffMode);
     if (settings.cutoffMode === "manual") {
-      h += '<div class="grid3" style="margin-top:6px">';
+      cut += '<div class="grid3">';
       SUBJ_ORDER.concat(["総得点"]).forEach(function (k) {
-        h += '<label class="inl">' + esc(SUBJ_DISP[k] || k) + '<input class="input" type="number" inputmode="numeric" min="0" max="125" data-set="cutoff" data-k="' + k + '" value="' + settings.cutoff[k] + '"></label>';
+        cut += '<label class="inl">' + esc(SUBJ_DISP[k] || k) + '<input class="input" type="number" inputmode="numeric" min="0" max="125" data-set="cutoff" data-k="' + k + '" value="' + settings.cutoff[k] + '"></label>';
       });
-      h += "</div>";
+      cut += "</div>";
     }
-
-    h += "<h4>復習から外す連続正解数</h4><div class=\"seg\">";
-    [1, 2, 3, 4, 5].forEach(function (n) {
-      h += '<button type="button" class="' + (settings.reviewClearStreak === n ? "on" : "") + '" data-act="set-streak" data-v="' + n + '">' + n + "回</button>";
-    });
-    h += '</div><p class="note">自信ありでこの回数続けて正解すると、復習リストから外れる。</p>';
-
-    h += '<h4>テーマ</h4><div class="seg"><button type="button" class="' + (settings.theme === "light" ? "on" : "") + '" data-act="set-theme" data-v="light">ライト</button><button type="button" class="' + (settings.theme === "dark" ? "on" : "") + '" data-act="set-theme" data-v="dark">ダーク</button></div>';
-
-    h += '<h4>記録</h4><div class="btn-row"><button type="button" class="danger-btn" data-act="reset-ask">記録をリセット</button></div>';
-    h += '<p class="note">記録はこの端末の localStorage だけに保存（解答・自信なし・ノルマ・設定）。外部には送らない。</p>';
-
-    h += "<h4>データ</h4>";
-    h += '<p class="note">問題データ: ' + (DATA ? esc(DATA.generatedAt) + "・" + Q.length + "問（" + recordedSubjects().map(function (x) { return SUBJ_DISP[x] + " " + subjQs(x).length; }).join("・") + "）" : "未読み込み") + "</p>";
-    var unrecS = SUBJ_ORDER.filter(function (x) { return !subjQs(x).length; });
-    h += '<p class="note">' + (unrecS.length ? "未収録: " + esc(unrecS.map(function (x) { return SUBJ_DISP[x]; }).join("／")) + "。" : "全科目収録済み。") + "</p>";
-    h += '<p class="note">' + recordedSubjects().map(function (x) { return esc(SUBJ_DISP[x]) + "は4肢そろいが " + Q.filter(function (q) { return q.subject === x && q.choicesComplete; }).length + "問"; }).join("。") + "。</p>";
-    h += '<p class="note">アプリ ' + APP_VERSION + "</p>";
+    h += field("合格基準点", cut);
+    h += field("復習から外す連続正解", seg("set-streak", [1, 2, 3, 4, 5].map(function (n) { return { v: n, t: n + "回" }; }), settings.reviewClearStreak));
+    h += field("テーマ", seg("set-theme", [{ v: "auto", t: "自動" }, { v: "light", t: "ライト" }, { v: "dark", t: "ダーク" }], settings.theme));
+    h += field("記録", '<button type="button" class="btn danger block" data-act="reset-ask">記録をリセット</button>');
+    h += '<div class="ver">' + APP_VERSION + "</div>";
     openSheet(h);
   }
   function openResetAsk() {
-    var h = sheetHead("記録をリセットしますか");
-    h += '<p class="note">問題ごとの記録・復習リスト・日ごとのノルマ記録・本番モードの途中経過が消える。設定（試験日・テーマなど）は残る。元に戻せない。</p>';
-    h += '<div class="btn-row"><button type="button" class="secondary" data-act="open-settings">やめる</button><button type="button" class="danger-btn" data-act="reset-run">リセットする</button></div>';
+    var h = sheetHead("記録をリセット");
+    h += '<p class="confirm-txt">解答記録・復習リスト・本番の途中経過を消す。元に戻せない。</p>';
+    h += '<div class="btn-row"><button type="button" class="btn ghost" data-act="open-settings">やめる</button><button type="button" class="btn danger fillred" data-act="reset-run">リセット</button></div>';
     openSheet(h);
   }
+  var mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function applyTheme() {
-    var dark = settings.theme === "dark";
+    var dark = settings.theme === "dark" || (settings.theme === "auto" && mqDark && mqDark.matches);
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#000000" : "#F2F2F2");
+    if (meta) meta.setAttribute("content", dark ? "#121018" : "#F4F2FA");
+  }
+  if (mqDark) {
+    var onScheme = function () { if (settings.theme === "auto") applyTheme(); };
+    if (mqDark.addEventListener) mqDark.addEventListener("change", onScheme); else if (mqDark.addListener) mqDark.addListener(onScheme);
   }
 
   // ===================================================================
   // 描画の振り分け
   // ===================================================================
   function updateHeader() {
-    var sub = "";
-    if (examSession) sub = tab === "exam" ? examSession.label : "本番モード 残り " + mmss(examSession.endsAt - Date.now());
-    else {
-      var d = daysBetween(today(), settings.examDate);
-      sub = d >= 0 ? "試験日 " + settings.examDate + (settings.examDateProvisional ? "（仮）" : "") + " まで " + d + "日" : "試験日を過ぎた。設定で試験日を更新してください";
-    }
-    document.getElementById("appTitle").textContent = TAB_TITLES[tab] || "一級建築士";
-    document.getElementById("appbarSub").textContent = sub;
+    var d = daysBetween(today(), settings.examDate);
+    document.getElementById("appbarSub").textContent = d >= 0 ? "試験まで " + d + "日" : "試験日を過ぎた";
   }
   function render() {
     document.querySelectorAll(".tab-page").forEach(function (p) { p.classList.toggle("active", p.id === "page-" + tab); });
-    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === tab); });
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === tab;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
     updateHeader();
     if (tab === "home") renderHome();
-    else if (tab === "solve") renderSolve();
-    else if (tab === "review") renderReview();
+    else if (tab === "solve") renderPractice();
     else if (tab === "stats") renderStats();
     else if (tab === "exam") renderExam();
+    initRails();
     ensureExamTimer();
   }
   function switchTab(t, top) {
@@ -1722,76 +1331,93 @@ details.cx.is-miss { background: var(--danger-soft); }
   // イベント
   // ===================================================================
   function toggleIn(arr, v) { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+  // 「全部」を選んでいる状態で1つ押したらそれだけ、あとは足し引き。空になったら「全部」に戻す
+  function pick(arr, v, allLen) {
+    if (arr.length === 0 || arr.length === allLen) return [v];
+    toggleIn(arr, v);
+    return arr;
+  }
   document.addEventListener("click", function (e) {
     var tb = e.target.closest(".tab-btn");
-    if (tb) { switchTab(tb.getAttribute("data-tab")); return; }
+    if (tb) {
+      var t = tb.getAttribute("data-tab");
+      if (t === "solve" && tab === "solve" && run && run.open && !run.finished) { run.open = false; }
+      switchTab(t);
+      return;
+    }
     if (e.target.id === "overlay") { closeSheet(); return; }
     var el = e.target.closest("[data-act]");
     if (!el || el.disabled) return;
     var act = el.getAttribute("data-act");
-    var where = el.getAttribute("data-where");
     var v = el.getAttribute("data-v");
-    var s;
+    var rec = recordedSubjects();
     switch (act) {
       case "open-settings": openSettings(); break;
       case "close-sheet": closeSheet(); break;
       case "tab": closeSheet(); switchTab(el.getAttribute("data-tab")); break;
-      case "continue":
-        if (sess.solve && sess.solve.cur && !sess.solve.finished) { switchTab("solve"); break; }
-        startSolve(normFilter(settings.lastFilter || defaultFilter()));
+      case "rail":
+        var row = el.parentNode.querySelector(".rail-row");
+        row.scrollBy({ left: parseInt(v, 10) * row.clientWidth * 0.8, behavior: "smooth" });
         break;
-      case "go-exam":
-        if (v && EXAM_SETS[v] && !examSession) { chooseExamSet(v); examResult = null; }
-        switchTab("exam"); break;
-      // 絞り込み
+      case "continue":
+        filt = normFilter(settings.lastFilter);
+        startFromFilter();
+        break;
+      // 練習の条件
+      case "f-subj-all": filt.subjects = rec.slice(); filt = normFilter(filt); render(); break;
       case "f-subj":
-        toggleIn(filt.subjects, v);
-        if (!filt.subjects.length) filt.subjects.push(v);
-        var fs = fieldsOf(filt.subjects);
-        filt.fields = filt.fields.filter(function (x) { return fs.indexOf(x) >= 0; });
-        render(); break;
-      case "f-year": toggleIn(filt.years, parseInt(v, 10)); render(); break;
+        filt.subjects = filt.subjects.length === rec.length ? [v] : (function () { toggleIn(filt.subjects, v); return filt.subjects; })();
+        if (!filt.subjects.length) filt.subjects = rec.slice();
+        filt = normFilter(filt); railPos.year = 0; railPos.field = 0; render(); break;
       case "f-year-all": filt.years = []; render(); break;
-      case "f-field": toggleIn(filt.fields, v); render(); break;
-      case "f-field-clear": filt.fields = []; render(); break;
-      case "f-opt": filt[v] = !filt[v]; render(); break;
-      case "start-solve": startSolve(filt); break;
+      case "f-year": filt.years = pick(filt.years, parseInt(v, 10), -1); render(); break;
+      case "f-field-all": filt.fields = []; render(); break;
+      case "f-field": filt.fields = pick(filt.fields, v, -1); render(); break;
+      case "f-target": filt.target = v; render(); break;
+      case "f-order": filt.order = v; render(); break;
+      case "f-count": filt.count = parseInt(v, 10); render(); break;
+      case "start-solve": startFromFilter(); break;
+      case "start-review": startReview(); break;
+      case "review-one": startReview(el.getAttribute("data-id")); break;
       case "solve-check":
-        filt = normFilter({ subjects: recordedSubjects(), years: [], fields: [], unansweredFirst: true, random: false, onlyCheck: true, onlyComplete: false });
-        startSolve(filt); break;
+        filt = normFilter({ subjects: rec.slice(), years: [], fields: [], target: "check", order: "unanswered", count: 0 });
+        startFromFilter(); break;
       // 解答
       case "answer":
-        s = sess[where]; if (!s || !s.cur || s.cur.done) break;
-        s.cur.choice = parseInt(el.getAttribute("data-n"), 10);
-        s.cur.correct = isCorrectChoice(QMAP[s.cur.qid], s.cur.choice);
-        finalize(where); break;
-      case "reveal": s = sess[where]; if (s && s.cur) { s.cur.revealed = true; render(); } break;
+        if (!run || !run.cur || run.cur.done) break;
+        run.cur.choice = parseInt(el.getAttribute("data-n"), 10);
+        run.cur.correct = isCorrectChoice(QMAP[run.cur.qid], run.cur.choice);
+        finalize(); break;
+      case "reveal": if (run && run.cur) { run.cur.revealed = true; render(); } break;
       case "self":
-        s = sess[where]; if (!s || !s.cur || s.cur.done) break;
-        s.cur.choice = null; s.cur.correct = v === "1";
-        finalize(where); break;
-      case "unsure": setUnsure(where, v === "1"); break;
-      case "next": nextQ(where); break;
-      case "end-session": sess[where] = null; if (where === "solve") filt = normFilter(settings.lastFilter || filt); render(); window.scrollTo(0, 0); break;
+        if (!run || !run.cur || run.cur.done) break;
+        run.cur.choice = null; run.cur.correct = v === "1";
+        finalize(); break;
+      case "unsure": setUnsure(v === "1"); break;
+      case "next": nextQ(); break;
+      case "run-close": run.open = false; render(); window.scrollTo(0, 0); break;
+      case "run-resume": if (run) { run.open = true; switchTab("solve"); } break;
+      case "run-discard": case "run-end": run = null; render(); window.scrollTo(0, 0); break;
+      case "run-again":
+        var lab = run.label, mode = run.mode;
+        if (mode === "retry" || mode === "review") { if (mode === "review") startReview(); else startRun(run.queue.slice(), lab, mode); }
+        else { filt = normFilter(settings.lastFilter); startFromFilter(); }
+        break;
+      case "run-retry":
+        startRun(run.log.filter(function (it) { return !it.ok; }).map(function (it) { return it.id; }), "解き直し", "retry"); break;
+      case "run-res-q":
+        var li = parseInt(v, 10), lg = run.log[li];
+        openQSheet(li + 1, lg.id, lg.a, lg.ok); break;
       case "zoom":
-        openSheet(sheetHead("図") + '<div class="zoom-box" id="zoomBox"><img src="' + esc(el.getAttribute("data-src")) + '" alt="図"></div><div class="btn-row"><button type="button" class="secondary" data-act="zoom2">2倍で見る／戻す</button></div><p class="note">2倍のときは枠の中を指でスクロール。</p>');
+        openSheet(sheetHead("図") + '<div class="zoom-box" id="zoomBox"><img src="' + esc(el.getAttribute("data-src")) + '" alt="図"></div><div class="btn-row"><button type="button" class="btn ghost" data-act="zoom2">2倍</button></div>');
         break;
       case "zoom2": var zb = document.getElementById("zoomBox"); if (zb) zb.classList.toggle("x2"); break;
-      // 復習
-      case "start-review": startReview(el.getAttribute("data-mode")); break;
-      case "review-one": startReview("order", el.getAttribute("data-id")); break;
-      // 成績
-      case "cal-prev": case "cal-next":
-        var m = calMonth || today().slice(0, 7);
-        var yy = parseInt(m.slice(0, 4), 10), mm = parseInt(m.slice(5, 7), 10) + (act === "cal-next" ? 1 : -1);
-        if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; }
-        calMonth = yy + "-" + (mm < 10 ? "0" : "") + mm; render(); break;
-      case "cal-day": calSel = el.getAttribute("data-d"); render(); break;
       // 本番
       case "ex-set": chooseExamSet(v); render(); break;
       case "ex-mode": examSetup.mode = v; render(); break;
       case "ex-year": examSetup.year = parseInt(v, 10); examSetup.yearTouched = true; render(); break;
-      case "ex-years": toggleIn(examSetup.years, parseInt(v, 10)); render(); break;
+      case "ex-years-all": examSetup.years = []; render(); break;
+      case "ex-years": examSetup.years = pick(examSetup.years, parseInt(v, 10), -1); render(); break;
       case "ex-start": startExam(); break;
       case "ex-answer":
         if (!examSession) break;
@@ -1811,20 +1437,23 @@ details.cx.is-miss { background: var(--danger-soft); }
       case "ex-finish-ask":
         if (!examSession) break;
         var un = examSession.qids.length - Object.keys(examSession.answers).length;
-        openSheet(sheetHead("終了して採点しますか") + '<p class="note">' + (un ? "未解答が " + un + "問ある。未解答は不正解として点数に入れる（進捗には記録しない）。" : "全問に解答済み。") + '</p><div class="btn-row"><button type="button" class="secondary" data-act="close-sheet">続ける</button><button type="button" class="danger-btn" data-act="ex-finish">終了して採点</button></div>');
+        openSheet(sheetHead("終了して採点") + '<p class="confirm-txt">' + (un ? "未解答 " + un + "問" : "全問解答済み") + '</p><div class="btn-row"><button type="button" class="btn ghost" data-act="close-sheet">続ける</button><button type="button" class="btn primary" data-act="ex-finish">採点する</button></div>');
         break;
       case "ex-finish": finishExam(false); break;
       case "ex-new": examResult = null; render(); window.scrollTo(0, 0); break;
-      case "ex-res-q": openExamResultQ(parseInt(el.getAttribute("data-i"), 10)); break;
+      case "ex-retry":
+        startRun(examResult.items.filter(function (it) { return !it.ok; }).map(function (it) { return it.id; }), "本番の解き直し", "retry"); break;
+      case "ex-res-q":
+        var xi = parseInt(v, 10), it = examResult.items[xi];
+        openQSheet(xi + 1, it.id, it.a, it.ok); break;
       // 設定
       case "set-prov": settings.examDateProvisional = v === "1"; saveSettings(); render(); openSettings(); break;
-      case "set-qmode": settings.quotaMode = v; saveSettings(); render(); openSettings(); break;
       case "set-cmode": settings.cutoffMode = v; saveSettings(); render(); openSettings(); break;
       case "set-streak": settings.reviewClearStreak = parseInt(v, 10); saveSettings(); render(); openSettings(); break;
       case "set-theme": settings.theme = v; saveSettings(); applyTheme(); openSettings(); break;
       case "reset-ask": openResetAsk(); break;
       case "reset-run":
-        progress = {}; daily = {}; examSession = null; examResult = null; sess = { solve: null, review: null };
+        progress = {}; daily = {}; examSession = null; examResult = null; run = null;
         saveProgress(); saveDaily(); saveExam();
         closeSheet(); toast("記録をリセットした"); render(); break;
     }
@@ -1834,10 +1463,6 @@ details.cx.is-miss { background: var(--danger-soft); }
     if (!k) return;
     if (k === "examDate") {
       if (/^\d{4}-\d{2}-\d{2}$/.test(el.value)) { settings.examDate = el.value; saveSettings(); render(); openSettings(); toast("試験日を " + el.value + " にした"); }
-    } else if (k === "dailyQuotaOverride") {
-      var n = parseInt(el.value, 10);
-      settings.dailyQuotaOverride = isFinite(n) && n > 0 ? n : null;
-      saveSettings(); render(); openSettings();
     } else if (k === "cutoff") {
       var c = parseInt(el.value, 10), key = el.getAttribute("data-k");
       if (isFinite(c) && c >= 0) { settings.cutoff[key] = c; saveSettings(); render(); }
@@ -1873,7 +1498,7 @@ details.cx.is-miss { background: var(--danger-soft); }
       if (k === "ArrowLeft") { press('[data-act="ex-go"][data-v="' + (examSession.idx - 1) + '"]'); }
       return;
     }
-    if (tab !== "solve" && tab !== "review") return;
+    if (tab !== "solve" || !run || !run.open || run.finished) return;
     if (/^[1-9]$/.test(k)) {
       if (!press('[data-act="answer"][data-n="' + k + '"]')) {
         if (k === "1") press('[data-act="self"][data-v="1"]');
@@ -1883,7 +1508,6 @@ details.cx.is-miss { background: var(--danger-soft); }
     }
     if (k === "ArrowRight" || (k === "Enter" && !onBtn)) { if (!press('[data-act="next"]')) press('[data-act="reveal"]'); }
   });
-
 
   // ===================================================================
   // 起動
@@ -1899,7 +1523,7 @@ details.cx.is-miss { background: var(--danger-soft); }
     QMAP = {};
     Q.forEach(function (q) { QMAP[q.id] = q; });
     if (examSession && (!examSession.qids || !examSession.qids.every(function (id) { return QMAP[id]; }))) { examSession = null; saveExam(); }
-    filt = normFilter(settings.lastFilter || defaultFilter());
+    filt = normFilter(settings.lastFilter);
     chooseExamSet("keikaku");
     if (examSession && examSession.endsAt <= Date.now()) finishExam(true);
     render();
